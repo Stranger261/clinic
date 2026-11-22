@@ -29,6 +29,11 @@ export const quickActions = [
     text: "View, cancel or ask to reschedule.",
   },
   {
+    href: "/history",
+    title: "Medical history",
+    text: "Your past visits and what the doctor found.",
+  },
+  {
     href: "/profile",
     title: "My details",
     text: "Keep your contact details up to date.",

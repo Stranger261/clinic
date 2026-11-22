@@ -5,6 +5,8 @@ const links = [
   { href: "/dashboard", label: "Dashboard" },
   { href: "/book", label: "Book" },
   { href: "/appointments", label: "My appointments" },
+  { href: "/history", label: "Medical history" },
+  { href: "/prescriptions", label: "Prescriptions" },
   { href: "/profile", label: "Profile" },
   { href: "/settings", label: "Settings" },
 ];

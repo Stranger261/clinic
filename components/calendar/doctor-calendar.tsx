@@ -111,7 +111,7 @@ export default function DoctorCalendar({
   const visits = list.filter((s) => s.slot_status === "booked").length;
 
   return (
-    <div className="grid gap-6 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
+    <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
       <div className="rounded-2xl border border-line bg-surface p-4 shadow-sm sm:p-5">
         <div className="mb-3 flex justify-end">
           <LiveBadge live={live} />

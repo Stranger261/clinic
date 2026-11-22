@@ -1,5 +1,5 @@
 import AutoRefresh from "@/components/auto-refresh";
-import { EmptyState, Notice, PageHeader, StatusBadge } from "@/components/ui";
+import { EmptyState, PageHeader, StatusBadge } from "@/components/ui";
 import VitalsForm from "@/components/vitals/vital-form";
 import { Sex, SEX_OPTIONS } from "@/constants";
 import { formatTime, reasonLabel } from "@/lib/clinic";
@@ -35,13 +35,6 @@ export default async function NursePage() {
         title="Waiting for vitals"
         subtitle="Patients who have arrived and are waiting for you. The list updates by itself."
       />
-
-      <div className="mb-6">
-        <Notice kind="info">
-          Recording vitals comes in the next step. For now you can see who is
-          waiting and their triage details.
-        </Notice>
-      </div>
 
       {queue.length === 0 ? (
         <EmptyState>No one is waiting right now.</EmptyState>

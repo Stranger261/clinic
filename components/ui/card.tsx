@@ -1,4 +1,5 @@
 import { liftClass } from "@/constants";
+import { twMerge } from "tailwind-merge";
 
 export function Card({
   children,
@@ -11,7 +12,11 @@ export function Card({
 }) {
   return (
     <div
-      className={`rounded-2xl border border-line bg-surface p-6 shadow-sm ${lift ? liftClass : ""} ${className}`}
+      className={twMerge(
+        "rounded-2xl border border-line bg-surface p-6 shadow-sm",
+        lift && liftClass,
+        className,
+      )}
     >
       {children}
     </div>

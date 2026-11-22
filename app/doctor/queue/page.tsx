@@ -1,4 +1,5 @@
 import AutoRefresh from "@/components/auto-refresh";
+import ConsultationPanel from "@/components/consultation/consultation-panel";
 import SubmitButton from "@/components/submit-button";
 import VitalsSummary from "@/components/vitals/vital-summary";
 import { EmptyState, Messages, PageHeader, StatusBadge } from "@/components/ui";
@@ -7,7 +8,7 @@ import {
   skipVitals,
   startConsultation,
 } from "@/lib/actions/visit";
-import { formatTime, reasonLabel } from "@/lib/clinic";
+import { dayKey, formatTime, nowIso, reasonLabel } from "@/lib/clinic";
 import { createClient } from "@/lib/supabase/server";
 import { inputClass, Sex, SEX_OPTIONS } from "@/constants";
 
@@ -56,6 +57,7 @@ export default async function DoctorQueuePage({
   const supabase = await createClient();
   const { data } = await supabase.rpc("doctor_queue");
   const queue = (data ?? []) as Row[];
+  const today = dayKey(nowIso());
 
   return (
     <>
@@ -131,6 +133,10 @@ export default async function DoctorQueuePage({
                         <p className="rounded-xl bg-slate-100 p-3 text-sm text-slate-700">
                           The nurse has not recorded vitals yet.
                         </p>
+                      )}
+
+                      {r.stage === "in_consultation" && (
+                        <ConsultationPanel visitId={r.visit_id} today={today} />
                       )}
 
                       <div className="flex flex-wrap items-start gap-3">

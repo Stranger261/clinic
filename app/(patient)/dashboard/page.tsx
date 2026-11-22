@@ -23,6 +23,7 @@ export default async function DashboardPage() {
     { data: profData },
     { data: complete },
     { data: emailRow },
+    { data: rxData },
   ] = await Promise.all([
     supabase.rpc("my_appointments"),
     supabase.rpc("get_my_patient_profile"),
@@ -32,6 +33,7 @@ export default async function DashboardPage() {
       .select("email")
       .eq("id", me?.id ?? "")
       .single(),
+    supabase.rpc("my_prescriptions"),
   ]);
 
   const appointments = (apptData ?? []) as Appointment[];
@@ -48,6 +50,9 @@ export default async function DashboardPage() {
   const next = upcoming[0];
   const pastVisits = appointments.filter(
     (a) => a.outcome === "completed",
+  ).length;
+  const activePrescriptions = ((rxData ?? []) as { status: string }[]).filter(
+    (r) => r.status === "active",
   ).length;
   const firstName =
     (profile?.full_name ?? me?.full_name ?? "").trim().split(" ")[0] || "there";
@@ -94,7 +99,7 @@ export default async function DashboardPage() {
       )}
 
       <section className="grid gap-4 sm:grid-cols-3">
-        <Card lift>
+        <Card className="cursor-default">
           <p className="text-sm text-muted">Upcoming appointments</p>
           <p className="mt-2 text-3xl font-semibold">{upcoming.length}</p>
           <p className="mt-1 text-sm text-muted">
@@ -103,22 +108,22 @@ export default async function DashboardPage() {
               : "Nothing booked yet"}
           </p>
         </Card>
-        <Card lift>
+        <Card className="cursor-default">
           <p className="text-sm text-muted">Past visits</p>
           <p className="mt-2 text-3xl font-semibold">{pastVisits}</p>
           <p className="mt-1 text-sm text-muted">Completed with a doctor</p>
         </Card>
-        <Card lift>
-          <p className="text-sm text-muted">Profile</p>
-          <p className="mt-2 text-3xl font-semibold">
-            {complete === true ? "Complete" : "Incomplete"}
-          </p>
-          <p className="mt-1 text-sm text-muted">
-            {complete === true
-              ? "Your details are on file"
-              : "Add your details to book"}
-          </p>
-        </Card>
+        <Link href="/prescriptions" className="block">
+          <Card lift className="h-full">
+            <p className="text-sm text-muted">Active prescriptions</p>
+            <p className="mt-2 text-3xl font-semibold">{activePrescriptions}</p>
+            <p className="mt-1 text-sm text-muted">
+              {activePrescriptions > 0
+                ? "Follow your doctor's instructions"
+                : "Nothing prescribed right now"}
+            </p>
+          </Card>
+        </Link>
       </section>
 
       <div className="grid gap-6 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">

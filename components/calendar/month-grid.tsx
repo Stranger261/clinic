@@ -3,7 +3,7 @@
 import { WEEKDAYS, toneClass, legend } from "@/constants/calendar";
 import { monthCells, dayNumber } from "@/lib/calendar";
 import { formatDateOnly } from "@/lib/clinic";
-import {  tone } from "@/lib/slots-state";
+import { tone } from "@/lib/slots-state";
 
 // A real month calendar. Each day shows "open / total" and is tinted by how many are left.
 // patient mode: days with no slots (and past days) cannot be opened. doctor mode: every day can.
