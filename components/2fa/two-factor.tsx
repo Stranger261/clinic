@@ -10,7 +10,13 @@ type Factor = { id: string; friendly_name?: string };
 type Setup = { factorId: string; qr: string; secret: string };
 type Message = { kind: "error" | "success"; text: string };
 
-export default function TwoFactor({ disabled }: { disabled: boolean }) {
+export default function TwoFactor({
+  disabled,
+  required = false,
+}: {
+  disabled: boolean;
+  required: boolean;
+}) {
   const router = useRouter();
   const [factors, setFactors] = useState<Factor[] | null>(null);
   const [setup, setSetup] = useState<Setup | null>(null);
@@ -181,7 +187,9 @@ export default function TwoFactor({ disabled }: { disabled: boolean }) {
             </p>
             <p className="text-sm text-muted">
               {on
-                ? "You enter a 6-digit code from your app each time you sign in."
+                ? required
+                  ? "You enter a 6-digit code from your app each time you sign in. It is required for your role, so it cannot be turned off."
+                  : "You enter a 6-digit code from your app each time you sign in."
                 : "Use an app such as Google Authenticator, Microsoft Authenticator or 1Password to add a second step when you sign in."}
             </p>
           </div>
@@ -194,8 +202,7 @@ export default function TwoFactor({ disabled }: { disabled: boolean }) {
               {busy ? "Starting..." : "Set up"}
             </button>
           )}
-
-          {on && !confirmOff && (
+          {on && !confirmOff && !required && (
             <button
               onClick={() => void askToTurnOff()}
               className={buttonClass("danger", "sm")}

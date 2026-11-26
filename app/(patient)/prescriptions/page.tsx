@@ -17,6 +17,8 @@ type Rx = {
   status: "active" | "finished";
   prescribed_by: string;
   prescribed_on: string;
+  correction_reason: string | null;
+  finish_reason: string | null;
 };
 
 function RxList({ items }: { items: Rx[] }) {
@@ -42,6 +44,16 @@ function RxList({ items }: { items: Rx[] }) {
             </p>
             {r.instructions && (
               <p className="text-sm text-muted">{r.instructions}</p>
+            )}
+            {r.correction_reason && (
+              <p className="text-sm text-muted">
+                Added as a correction: {r.correction_reason}
+              </p>
+            )}
+            {r.finish_reason && (
+              <p className="text-sm text-muted">
+                Stopped by your doctor: {r.finish_reason}
+              </p>
             )}
             <p className="text-xs text-muted">
               Prescribed by {r.prescribed_by || "your doctor"} after your visit

@@ -1,7 +1,8 @@
+import Link from "next/link";
 import AutoRefresh from "@/components/auto-refresh";
 import ConsultationPanel from "@/components/consultation/consultation-panel";
 import SubmitButton from "@/components/submit-button";
-import VitalsSummary from "@/components/vitals/vital-summary";
+import VitalsSummary from "@/components/vitals/vitals-summary";
 import { EmptyState, Messages, PageHeader, StatusBadge } from "@/components/ui";
 import {
   completeVisit,
@@ -16,6 +17,7 @@ export const metadata = { title: "Patients today" };
 
 type Row = {
   visit_id: number;
+  patient_id: string;
   slot_start: string;
   slot_end: string;
   stage: "checked_in" | "ready" | "in_consultation";
@@ -109,6 +111,12 @@ export default async function DoctorQueuePage({
                             · booked {formatTime(r.slot_start)} to{" "}
                             {formatTime(r.slot_end)}
                           </p>
+                          <Link
+                            href={`/doctor/patients/${r.patient_id}`}
+                            className="text-sm font-semibold text-brand-700 underline"
+                          >
+                            Open patient record
+                          </Link>
                         </div>
                         <StatusBadge status={r.stage} />
                       </div>

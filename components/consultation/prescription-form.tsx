@@ -11,9 +11,11 @@ const input = `${inputClass} block w-full`;
 export default function PrescriptionForm({
   visitId,
   today,
+  correction = false,
 }: {
   visitId: number;
   today: string;
+  correction?: boolean;
 }) {
   const [state, formAction] = useActionState<RxState, FormData>(
     addPrescription,
@@ -27,7 +29,11 @@ export default function PrescriptionForm({
       className="space-y-3 rounded-xl border border-line p-4"
     >
       <input type="hidden" name="visitId" value={visitId} />
-      <p className="text-sm font-semibold">Add a prescription</p>
+      <p className="text-sm font-semibold">
+        {correction
+          ? "Add a prescription after the visit"
+          : "Add a prescription"}
+      </p>
       {state.error && (
         <div role="alert">
           <Notice kind={state.allergyWarning ? "info" : "error"}>
@@ -105,6 +111,21 @@ export default function PrescriptionForm({
             className={input}
           />
         </label>
+        {correction && (
+          <label className="block text-sm font-medium sm:col-span-2">
+            <span className="mb-1 block">
+              Reason for adding this after the visit
+            </span>
+            <input
+              name="correctionReason"
+              required
+              minLength={5}
+              maxLength={300}
+              defaultValue={v("correctionReason")}
+              className={input}
+            />
+          </label>
+        )}
         <label className="block text-sm font-medium sm:col-span-2">
           <span className="mb-1 block">Instructions (optional)</span>
           <textarea

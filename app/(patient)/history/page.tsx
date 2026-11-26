@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Card, EmptyState, PageHeader } from "@/components/ui";
-import VitalsSummary from "@/components/vitals/vital-summary";
+import VitalsSummary from "@/components/vitals/vitals-summary";
 import { formatDay, formatTime, reasonLabel } from "@/lib/clinic";
 import { createClient } from "@/lib/supabase/server";
 
@@ -26,6 +26,7 @@ type Visit = {
   height_cm: number | null;
   bmi: number | null;
   pain_score: number | null;
+  amended_at: string | null;
 };
 
 function Section({ title, text }: { title: string; text: string | null }) {
@@ -79,6 +80,12 @@ export default async function HistoryPage() {
                 <Section title="What you reported" text={v.chief_complaint} />
                 <Section title="Findings" text={v.findings} />
                 <Section title="Plan" text={v.plan} />
+                {v.amended_at && (
+                  <p className="text-xs text-muted">
+                    Your doctor corrected this entry on{" "}
+                    {formatDay(v.amended_at)}.
+                  </p>
+                )}
 
                 <div>
                   <h3 className="mb-1.5 text-sm font-semibold">Vitals</h3>

@@ -98,3 +98,39 @@ export const prescriptionSchema = z
       });
     }
   });
+
+export const AMEND_FIELDS = [
+  "visitId",
+  "patientId",
+  "chiefComplaint",
+  "findings",
+  "diagnosis",
+  "plan",
+  "reason",
+] as const;
+
+const REASON_MESSAGE =
+  "Please give the reason for the correction (5 to 300 characters).";
+
+export const amendSchema = z.object({
+  visitId: z.coerce.number().int().positive(),
+  patientId: z.string().uuid(),
+  chiefComplaint: z
+    .string()
+    .trim()
+    .max(500, "Please keep the complaint under 500 characters."),
+  findings: z
+    .string()
+    .trim()
+    .max(2000, "Please keep the findings under 2000 characters."),
+  diagnosis: z
+    .string()
+    .trim()
+    .min(1, "The diagnosis cannot be empty.")
+    .max(500, "Please keep the diagnosis under 500 characters."),
+  plan: z
+    .string()
+    .trim()
+    .max(2000, "Please keep the plan under 2000 characters."),
+  reason: z.string().trim().min(5, REASON_MESSAGE).max(300, REASON_MESSAGE),
+});

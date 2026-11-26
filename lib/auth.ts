@@ -36,8 +36,9 @@ export const requireRole = async (allowed: Role[]): Promise<Profile> => {
   if (!allowed.includes(profile.role)) redirect("/");
 
   const supabase = await createClient();
-  const { data: satisfied } = await supabase.rpc("mfa_satisfied");
-  if (satisfied === false) redirect("/verify-2fa");
+  const { data: status } = await supabase.rpc("mfa_status");
+  if (status === "setup") redirect("/setup-2fa");
+  if (status === "verify") redirect("/verify-2fa");
 
   return profile;
 };

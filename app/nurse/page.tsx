@@ -1,6 +1,6 @@
 import AutoRefresh from "@/components/auto-refresh";
 import { EmptyState, PageHeader, StatusBadge } from "@/components/ui";
-import VitalsForm from "@/components/vitals/vital-form";
+import VitalsForm from "@/components/vitals/vitals-form";
 import { Sex, SEX_OPTIONS } from "@/constants";
 import { formatTime, reasonLabel } from "@/lib/clinic";
 import { createClient } from "@/lib/supabase/server";

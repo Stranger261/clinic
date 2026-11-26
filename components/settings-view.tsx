@@ -86,7 +86,7 @@ export default async function SettingsView({
             health details.
           </p>
         </div>
-        <TwoFactor disabled={isDemo} />
+        <TwoFactor disabled={isDemo} required={me?.role !== "patient"} />
       </Card>
 
       {!isDemo && (
