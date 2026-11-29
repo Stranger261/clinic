@@ -6,7 +6,7 @@ export default function DemoBar() {
   if (!demoEnabled()) return null;
 
   return (
-    <div className="border-b border-brand-200 bg-brand-50 px-5 py-2 text-sm text-brand-800">
+    <div className="border-b border-brand-200 bg-brand-50 px-4 py-2 sm:px-5 text-sm text-brand-800">
       <div className="mx-auto flex max-w-5xl flex-wrap items-center gap-2">
         <span className="font-semibold">Demo mode</span>
         <span className="text-brand-700">fake data. Switch role:</span>

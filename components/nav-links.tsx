@@ -64,7 +64,7 @@ export default function NavLinks({
   };
 
   return (
-    <nav aria-label="Main" className="-mb-px mt-2 flex gap-1 overflow-x-auto">
+    <nav aria-label="Main" className="scrollbar-none -mb-px mt-2 flex gap-1 overflow-x-auto">
       {links.map((l) => {
         const active = isActive(l.href);
         const Icon = l.icon ? ICONS[l.icon] : undefined;
@@ -73,7 +73,7 @@ export default function NavLinks({
             key={l.href}
             href={l.href}
             aria-current={active ? "page" : undefined}
-            className={`inline-flex items-center gap-2 whitespace-nowrap border-b-2 px-3 py-3 text-sm font-medium transition ${
+            className={`inline-flex min-h-11 items-center gap-2 whitespace-nowrap border-b-2 px-3 py-3 text-sm font-medium transition ${
               active
                 ? "border-brand-600 text-brand-700"
                 : "border-transparent text-muted hover:text-ink"

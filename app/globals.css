@@ -101,6 +101,29 @@
 html {
   scroll-behavior: smooth;
   color-scheme: light;
+  /* Never let a wide child (floating cards, long words) create a sideways scroll on phones.
+     "clip" (not "hidden") is used so position: sticky headers keep working. */
+  overflow-x: clip;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+body {
+  overflow-x: clip;
+  overflow-wrap: break-word;
+  -webkit-tap-highlight-color: transparent;
+}
+img,
+svg,
+video {
+  max-width: 100%;
+}
+
+/* Hide the scrollbar of horizontally scrolling rows (the in-app tab bar) while keeping them scrollable. */
+@utility scrollbar-none {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
 }
 html.dark {
   color-scheme: dark;

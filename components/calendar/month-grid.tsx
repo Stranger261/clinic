@@ -25,7 +25,7 @@ export default function MonthGrid({
   return (
     <div>
       <div
-        className="mb-2 grid grid-cols-7 gap-1.5 text-center text-xs font-medium text-muted sm:gap-2"
+        className="mb-2 grid grid-cols-7 gap-1 text-center text-[11px] font-medium text-muted sm:gap-2 sm:text-xs"
         aria-hidden
       >
         {WEEKDAYS.map((d) => (
@@ -34,7 +34,7 @@ export default function MonthGrid({
       </div>
 
       <div
-        className="grid grid-cols-7 gap-1.5 sm:gap-2"
+        className="grid grid-cols-7 gap-1 sm:gap-2"
         role="group"
         aria-label="Calendar"
       >
@@ -68,7 +68,7 @@ export default function MonthGrid({
               aria-pressed={clickable ? isSelected : undefined}
               aria-label={`${formatDateOnly(date)}: ${spoken}`}
               onClick={() => onSelect(date)}
-              className={`flex min-h-16 flex-col justify-between rounded-xl border p-1.5 text-left transition sm:min-h-20 sm:p-2 ${
+              className={`flex min-h-14 flex-col justify-between rounded-xl border p-1 text-left transition sm:min-h-20 sm:p-2 ${
                 past
                   ? mode === "doctor"
                     ? "border-slate-200 bg-surface text-slate-500 hover:bg-slate-50"
@@ -85,7 +85,7 @@ export default function MonthGrid({
               >
                 {dayNumber(date)}
               </span>
-              <span className="text-[11px] font-medium sm:text-xs">
+              <span className="text-[10px] font-medium leading-tight sm:text-xs">
                 {past ? "" : label}
               </span>
             </button>

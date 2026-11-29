@@ -21,7 +21,7 @@ export default async function Verify2faPage() {
   if (satisfied !== false) redirect(home);
 
   return (
-    <main className="grid min-h-screen place-items-center px-5 py-10">
+    <main className="grid min-h-screen place-items-center px-4 py-8 sm:px-5 sm:py-10">
       <div className="w-full max-w-md space-y-6">
         <Link href="/" aria-label="Back to the home page">
           <Logo />

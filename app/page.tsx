@@ -41,19 +41,24 @@ export default async function Home() {
   return (
     <>
       <header className="sticky top-0 z-40 border-b border-line bg-canvas/80 backdrop-blur-md">
-        <nav className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-5">
+        <nav className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-2 px-4 sm:gap-3 sm:px-5">
           <Link href="/" aria-label={`${BRAND.name} home`}>
             <Logo />
           </Link>
           <NavbarLinks />
           <div className="flex items-center gap-3">
             <ThemeToggle />
-            <ButtonLink href={primaryHref}>
-              {profile
-                ? "Go to your account"
-                : demo
-                  ? "Try the demo"
-                  : "Sign in"}
+            <ButtonLink href={primaryHref} className="shrink-0">
+              {profile ? (
+                <>
+                  <span className="sm:hidden">Account</span>
+                  <span className="hidden sm:inline">Go to your account</span>
+                </>
+              ) : demo ? (
+                "Try the demo"
+              ) : (
+                "Sign in"
+              )}
             </ButtonLink>
           </div>
         </nav>
@@ -62,7 +67,7 @@ export default async function Home() {
       <main>
         {/* The first screen animates when the page loads. Everything below rises into place as you scroll to it (<Reveal>). */}
         <section className="bg-mesh">
-          <div className="mx-auto grid max-w-6xl items-center gap-14 px-5 py-16 lg:grid-cols-[1.1fr_1fr] lg:py-24">
+          <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-10 sm:px-5 sm:py-16 lg:grid-cols-[1.1fr_1fr] lg:gap-14 lg:py-24">
             <div>
               <p className="fade-up inline-flex items-center gap-2 rounded-full border border-line bg-surface/70 px-3.5 py-1.5 text-sm font-medium text-brand-700 backdrop-blur">
                 <HeartPulse className="h-4 w-4" /> {BRAND.tagline}
@@ -77,17 +82,17 @@ export default async function Home() {
                 </span>
               </h1>
               <p
-                className="fade-up mt-5 max-w-lg text-lg text-muted"
+                className="fade-up mt-5 max-w-lg text-base text-muted sm:text-lg"
                 style={{ ["--delay" as string]: "0.16s" }}
               >
                 Find an open time, tell your doctor why you are coming, and
                 manage everything online.
               </p>
               <div
-                className="fade-up mt-8 flex flex-wrap gap-3"
+                className="fade-up mt-8 flex flex-col gap-3 min-[480px]:flex-row min-[480px]:flex-wrap"
                 style={{ ["--delay" as string]: "0.24s" }}
               >
-                <ButtonLink href={primaryHref}>
+                <ButtonLink href={primaryHref} className="w-full min-[480px]:w-auto">
                   {profile
                     ? "Book an appointment"
                     : demo
@@ -95,7 +100,7 @@ export default async function Home() {
                       : "Book an appointment"}
                   <ArrowRight aria-hidden className="h-4 w-4" />
                 </ButtonLink>
-                <ButtonLink href="#how" variant="secondary">
+                <ButtonLink href="#how" variant="secondary" className="w-full min-[480px]:w-auto">
                   See how it works
                 </ButtonLink>
               </div>
@@ -126,9 +131,9 @@ export default async function Home() {
           id="how"
           className="scroll-mt-20 border-y border-line bg-surface"
         >
-          <div className="mx-auto max-w-6xl px-5 py-16">
+          <div className="mx-auto max-w-6xl px-4 py-12 sm:px-5 sm:py-16">
             <Reveal>
-              <h2 className="text-3xl font-semibold tracking-tight">
+              <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">
                 How it works
               </h2>
             </Reveal>
@@ -154,7 +159,7 @@ export default async function Home() {
         </section>
 
         <section
-          className="mx-auto max-w-6xl scroll-mt-20 px-5 py-16"
+          className="mx-auto max-w-6xl scroll-mt-20 px-4 py-12 sm:px-5 sm:py-16"
           id="features"
         >
           <div className="grid gap-5 md:grid-cols-3">
@@ -176,9 +181,9 @@ export default async function Home() {
           id="team"
           className="scroll-mt-20 border-y border-line bg-surface"
         >
-          <div className="mx-auto max-w-6xl px-5 py-16">
+          <div className="mx-auto max-w-6xl px-4 py-12 sm:px-5 sm:py-16">
             <Reveal>
-              <h2 className="text-3xl font-semibold tracking-tight">
+              <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">
                 Built for the whole team
               </h2>
               <p className="mt-3 max-w-2xl text-muted">
@@ -216,10 +221,10 @@ export default async function Home() {
 
         <section
           id="departments"
-          className="mx-auto max-w-6xl scroll-mt-20 px-5 py-16"
+          className="mx-auto max-w-6xl scroll-mt-20 px-4 py-12 sm:px-5 sm:py-16"
         >
           <Reveal>
-            <h2 className="text-3xl font-semibold tracking-tight">
+            <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">
               Our departments
             </h2>
           </Reveal>
@@ -246,18 +251,18 @@ export default async function Home() {
           </div>
         </section>
 
-        <section id="faq" className="mx-auto max-w-3xl scroll-mt-20 px-5 pb-16">
+        <section id="faq" className="mx-auto max-w-3xl scroll-mt-20 px-4 pb-12 sm:px-5 sm:pb-16">
           <Reveal>
-            <h2 className="text-3xl font-semibold tracking-tight">Questions</h2>
+            <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">Questions</h2>
           </Reveal>
           <Reveal delay={0.1} className="mt-8">
             <Faq items={FAQ} />
           </Reveal>
         </section>
 
-        <section className="mx-auto max-w-6xl px-5 pb-20">
+        <section className="mx-auto max-w-6xl px-4 pb-16 sm:px-5 sm:pb-20">
           <Reveal>
-            <div className="relative overflow-hidden rounded-3xl bg-linear-to-br from-hero-from to-hero-to px-8 py-14 text-center text-white shadow-soft">
+            <div className="relative overflow-hidden rounded-3xl bg-linear-to-br from-hero-from to-hero-to px-5 py-10 text-center sm:px-8 sm:py-14 text-white shadow-soft">
               <div
                 aria-hidden
                 className="pointer-events-none absolute -left-10 -top-10 h-48 w-48 rounded-full bg-white/10 blur-2xl"
@@ -266,7 +271,7 @@ export default async function Home() {
                 aria-hidden
                 className="pointer-events-none absolute -bottom-12 -right-8 h-56 w-56 rounded-full bg-white/10 blur-2xl"
               />
-              <h2 className="relative text-3xl font-semibold tracking-tight">
+              <h2 className="relative text-2xl font-semibold tracking-tight sm:text-3xl">
                 Ready when you are
               </h2>
               <p className="relative mx-auto mt-3 max-w-md text-white/80">
@@ -291,7 +296,7 @@ export default async function Home() {
       </main>
 
       <footer className="border-t border-line bg-surface">
-        <div className="mx-auto flex max-w-6xl flex-col gap-4 px-5 py-8 text-sm text-muted md:flex-row md:items-center md:justify-between">
+        <div className="mx-auto flex max-w-6xl flex-col gap-4 px-4 py-8 sm:px-5 text-sm text-muted md:flex-row md:items-center md:justify-between">
           <div>
             <Logo />
             <p className="mt-2 max-w-md">

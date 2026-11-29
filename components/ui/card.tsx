@@ -13,7 +13,7 @@ export function Card({
   return (
     <div
       className={twMerge(
-        "rounded-2xl border border-line bg-surface p-6 shadow-sm",
+        "rounded-2xl border border-line bg-surface p-5 shadow-sm sm:p-6",
         lift && liftClass,
         className,
       )}

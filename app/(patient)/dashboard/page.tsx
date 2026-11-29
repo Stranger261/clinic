@@ -81,7 +81,7 @@ export default async function DashboardPage() {
 
   return (
     <div className="space-y-8">
-      <section className="relative overflow-hidden rounded-3xl bg-linear-to-br from-hero-from to-hero-to p-6 text-white shadow-soft sm:p-8">
+      <section className="relative overflow-hidden rounded-3xl bg-linear-to-br from-hero-from to-hero-to p-5 text-white shadow-soft sm:p-8">
         <div
           aria-hidden
           className="pointer-events-none absolute -right-16 -top-20 h-64 w-64 rounded-full bg-white/10 blur-3xl"
@@ -232,7 +232,7 @@ export default async function DashboardPage() {
               {upcoming.slice(0, 3).map((a) => (
                 <li
                   key={a.appointment_id}
-                  className={`flex items-center gap-4 rounded-2xl border border-line bg-surface p-4 shadow-soft ${liftClass}`}
+                  className={`flex items-center gap-3 rounded-2xl border border-line bg-surface p-3.5 shadow-soft sm:gap-4 sm:p-4 ${liftClass}`}
                 >
                   <DateTile iso={a.slot_start} />
                   <div className="min-w-0 flex-1">
@@ -263,7 +263,7 @@ export default async function DashboardPage() {
               <li key={href}>
                 <Link
                   href={href}
-                  className={`group flex items-center gap-4 rounded-2xl border border-line bg-surface p-4 shadow-soft ${liftClass}`}
+                  className={`group flex items-center gap-3 rounded-2xl border border-line bg-surface p-3.5 shadow-soft sm:gap-4 sm:p-4 ${liftClass}`}
                 >
                   <IconTile>
                     <Icon className="h-5 w-5" />

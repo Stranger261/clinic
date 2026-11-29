@@ -62,9 +62,9 @@ function Row({ a, now }: { a: Appointment; now: number }) {
 
   return (
     <li
-      className={`space-y-4 rounded-2xl border border-line bg-surface p-5 shadow-soft ${liftClass}`}
+      className={`space-y-4 rounded-2xl border border-line bg-surface p-4 shadow-soft sm:p-5 ${liftClass}`}
     >
-      <div className="flex items-start gap-4">
+      <div className="flex items-start gap-3 sm:gap-4">
         <DateTile iso={a.slot_start} />
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-start justify-between gap-2">

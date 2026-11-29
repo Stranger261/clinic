@@ -92,7 +92,7 @@ export default async function DoctorQueuePage({
                   return (
                     <li
                       key={r.visit_id}
-                      className="space-y-3 rounded-2xl border border-line bg-surface p-5 shadow-sm"
+                      className="space-y-3 rounded-2xl border border-line bg-surface p-4 shadow-sm sm:p-5"
                     >
                       <div className="flex flex-wrap items-start justify-between gap-3">
                         <div>

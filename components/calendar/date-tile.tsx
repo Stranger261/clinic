@@ -18,12 +18,12 @@ export default function DateTile({
   return (
     <div
       aria-hidden
-      className={`grid h-18 w-16 shrink-0 place-items-center rounded-2xl bg-brand-50 py-1.5 text-center leading-none ring-1 ring-brand-100 ${className}`}
+      className={`grid h-16 w-14 shrink-0 place-items-center sm:h-18 sm:w-16 rounded-2xl bg-brand-50 py-1.5 text-center leading-none ring-1 ring-brand-100 ${className}`}
     >
       <span className="text-[11px] font-semibold uppercase tracking-wider text-brand-700">
         {month.format(d)}
       </span>
-      <span className="text-2xl font-semibold">{day.format(d)}</span>
+      <span className="text-xl font-semibold sm:text-2xl">{day.format(d)}</span>
       <span className="text-[11px] text-muted">{weekday.format(d)}</span>
     </div>
   );

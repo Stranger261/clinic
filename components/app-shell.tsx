@@ -36,7 +36,7 @@ export default function AppShell({
       </a>
       <DemoBar />
       <header className="sticky top-0 z-40 border-b border-line bg-surface/85 backdrop-blur-md">
-        <div className="mx-auto flex max-w-5xl items-center justify-between gap-3 px-5 pt-3">
+        <div className="mx-auto flex max-w-5xl items-center justify-between gap-3 px-4 pt-3 sm:px-5">
           <Link href="/" aria-label="Home">
             <Logo />
           </Link>
@@ -67,11 +67,11 @@ export default function AppShell({
             </form>
           </div>
         </div>
-        <div className="mx-auto max-w-5xl px-5">
+        <div className="mx-auto max-w-5xl px-4 sm:px-5">
           <NavLinks links={links} />
         </div>
       </header>
-      <main id="main" className="mx-auto max-w-5xl px-5 py-8">
+      <main id="main" className="mx-auto max-w-5xl px-4 py-6 sm:px-5 sm:py-8">
         {children}
       </main>
     </>

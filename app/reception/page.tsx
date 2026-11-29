@@ -191,7 +191,7 @@ export default async function ReceptionPage({
                             required
                             minLength={5}
                             maxLength={300}
-                            className={`${inputClass} w-72`}
+                            className={`${inputClass} w-72 max-w-full`}
                           />
                         </label>
                         <SubmitButton
@@ -225,7 +225,7 @@ export default async function ReceptionPage({
         </ul>
       )}
 
-      <details className="mt-8 rounded-2xl border border-line bg-surface p-5 shadow-sm">
+      <details className="mt-8 rounded-2xl border border-line bg-surface p-4 shadow-sm sm:p-5">
         <summary className="cursor-pointer font-semibold">
           A doctor is unavailable
         </summary>

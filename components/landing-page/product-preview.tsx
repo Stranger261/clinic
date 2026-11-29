@@ -4,7 +4,7 @@ import { CircleCheck, HeartPulse } from "lucide-react";
 export default function ProductPreview() {
   return (
     <div aria-hidden className="relative mx-auto w-full max-w-md">
-      <div className="rounded-3xl border border-line bg-surface p-5 shadow-soft">
+      <div className="rounded-3xl border border-line bg-surface p-4 shadow-soft sm:p-5">
         <div className="mb-4 flex items-center justify-between">
           <div>
             <p className="text-sm font-semibold">Pick a day</p>
@@ -38,7 +38,7 @@ export default function ProductPreview() {
       </div>
 
       <div
-        className="fade-up absolute -right-3 -top-5 flex items-center gap-2.5 rounded-2xl border border-line bg-surface px-3.5 py-2.5 text-sm shadow-soft sm:-right-8"
+        className="fade-up absolute -right-1 -top-5 flex items-center gap-2.5 rounded-2xl border border-line bg-surface px-3.5 py-2.5 text-sm shadow-soft sm:-right-8"
         style={{ ["--delay" as string]: "0.35s" }}
       >
         <CircleCheck className="h-5 w-5 text-brand-600" />
@@ -50,7 +50,7 @@ export default function ProductPreview() {
         </span>
       </div>
       <div
-        className="fade-up absolute -bottom-5 -left-3 flex items-center gap-2.5 rounded-2xl border border-line bg-surface px-3.5 py-2.5 text-sm shadow-soft sm:-left-8"
+        className="fade-up absolute -bottom-5 -left-1 flex items-center gap-2.5 rounded-2xl border border-line bg-surface px-3.5 py-2.5 text-sm shadow-soft sm:-left-8"
         style={{ ["--delay" as string]: "0.55s" }}
       >
         <HeartPulse className="h-5 w-5 text-brand-600" />

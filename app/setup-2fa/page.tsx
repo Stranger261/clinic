@@ -21,7 +21,7 @@ export default async function Setup2faPage() {
   if (status !== "setup") redirect(homeFor(profile.role)); // set up now, or not required: carry on
 
   return (
-    <main className="grid min-h-screen place-items-center px-5 py-10">
+    <main className="grid min-h-screen place-items-center px-4 py-8 sm:px-5 sm:py-10">
       <div className="w-full max-w-md space-y-6">
         <Link href="/" aria-label="Back to the home page">
           <Logo />

@@ -27,6 +27,9 @@ export const metadata: Metadata = {
 
 // The browser bar follows the colour mode too.
 export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
   themeColor: [
     { media: "(prefers-color-scheme: light)", color: "#1b7d76" },
     { media: "(prefers-color-scheme: dark)", color: "#0a1517" },

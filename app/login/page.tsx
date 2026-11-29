@@ -18,13 +18,13 @@ export default async function LoginPage({
   const showGoogle = !demoOnly();
 
   return (
-    <main className="grid min-h-screen place-items-center px-5 py-10">
+    <main className="grid min-h-screen place-items-center px-4 py-8 sm:px-5 sm:py-10">
       <div className="w-full max-w-md space-y-6">
         <Link href="/" aria-label="Back to the home page">
           <Logo />
         </Link>
 
-        <Card className="space-y-6 p-8 mt-2">
+        <Card className="mt-2 space-y-6 p-5 sm:p-8">
           <div>
             <h1 className="text-2xl font-semibold tracking-tight">Welcome</h1>
             <p className="mt-1 text-muted">
