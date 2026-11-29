@@ -19,8 +19,8 @@ import { IconTile } from "@/components/ui/icon-tile";
 import { FAQ, FEATURES, liftClass, STEPS, TEAM } from "@/constants";
 import ProductPreview from "@/components/landing-page/product-preview";
 import NavbarLinks from "@/components/landing-page/navbar-link";
-import Reveal from "@/components/landing-page/reveal";
 import { twMerge } from "tailwind-merge";
+import Reveal from "@/components/landing-page/reveal";
 
 const DEPARTMENT_ICONS = [Stethoscope, Baby, HeartPulse, Users];
 
