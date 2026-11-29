@@ -13,6 +13,7 @@ import {
   checkIn,
   receptionCancel,
   receptionNoShow,
+  undoCheckIn,
 } from "@/lib/actions/reception";
 import { dayKey, formatDateOnly, formatTime, nowIso } from "@/lib/clinic";
 import { createClient } from "@/lib/supabase/server";
@@ -93,9 +94,7 @@ export default async function ReceptionPage({
 
       <h2 className="mb-3 mt-6 font-semibold">{formatDateOnly(date)}</h2>
       {rows.length === 0 ? (
-        <EmptyState icon={<CalendarDays className="h-6 w-6" />}>
-          No appointments on this day.
-        </EmptyState>
+        <EmptyState>No appointments on this day.</EmptyState>
       ) : (
         <ul className="divide-y divide-line overflow-hidden rounded-2xl border border-line bg-surface shadow-sm">
           {rows.map((r) => {
@@ -137,6 +136,23 @@ export default async function ReceptionPage({
                         <input type="hidden" name="date" value={dateParam} />
                         <SubmitButton size="sm" pendingLabel="Checking in...">
                           Check in
+                        </SubmitButton>
+                      </form>
+                    )}
+                    {r.stage === "checked_in" && (
+                      <form action={undoCheckIn}>
+                        <input
+                          type="hidden"
+                          name="id"
+                          value={r.appointment_id}
+                        />
+                        <input type="hidden" name="date" value={dateParam} />
+                        <SubmitButton
+                          variant="secondary"
+                          size="sm"
+                          pendingLabel="Undoing..."
+                        >
+                          Undo check-in
                         </SubmitButton>
                       </form>
                     )}

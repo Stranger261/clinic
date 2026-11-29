@@ -13,6 +13,7 @@ import {
 import { createClient } from "@/lib/supabase/server";
 import { buttonClass, liftClass } from "@/constants";
 import { CalendarPlus } from "lucide-react";
+import DateTile from "@/components/calendar/date-tile";
 
 export const metadata = { title: "My appointments" };
 
@@ -46,25 +47,32 @@ type Appointment = {
 
 function Row({ a, now }: { a: Appointment; now: number }) {
   const start = new Date(a.slot_start).getTime();
+  const arrived = a.visit_stage !== null; // checked in: the visit belongs to the clinic now
   const upcoming =
     a.status === "confirmed" && new Date(a.slot_end).getTime() >= now;
   // These only decide what to SHOW. The database enforces the real rules.
   const canCancel =
-    upcoming && start - now >= CANCEL_NOTICE_HOURS * 60 * 60 * 1000;
-  const canRequest = upcoming && !canCancel && start > now;
+    upcoming && !arrived && start - now >= CANCEL_NOTICE_HOURS * 60 * 60 * 1000;
+  const canRequest = upcoming && !arrived && !canCancel && start > now;
   const pending =
-    upcoming && a.request_status === "pending" && a.request_new_start !== null;
+    upcoming &&
+    !arrived &&
+    a.request_status === "pending" &&
+    a.request_new_start !== null;
 
   return (
     <li
-      className={`space-y-4 rounded-2xl border border-line bg-surface p-5 shadow-sm ${liftClass}`}
+      className={`space-y-4 rounded-2xl border border-line bg-surface p-5 shadow-soft ${liftClass}`}
     >
-      <div className="flex flex-wrap items-start justify-between gap-3">
-        <div>
-          <p className="font-semibold">
-            {formatDay(a.slot_start)}, {formatTime(a.slot_start)} to{" "}
-            {formatTime(a.slot_end)}
-          </p>
+      <div className="flex items-start gap-4">
+        <DateTile iso={a.slot_start} />
+        <div className="min-w-0 flex-1">
+          <div className="flex flex-wrap items-start justify-between gap-2">
+            <p className="font-semibold">
+              {formatTime(a.slot_start)} to {formatTime(a.slot_end)}
+            </p>
+            <StatusBadge status={a.outcome ?? a.visit_stage ?? a.status} />
+          </div>
           <p className="text-sm text-muted">
             {a.doctor_name || "Doctor"}, {a.department_name}
           </p>
@@ -74,9 +82,14 @@ function Row({ a, now }: { a: Appointment; now: number }) {
             {a.visit_note ? ` (${a.visit_note})` : ""}
           </p>
         </div>
-        <StatusBadge status={a.outcome ?? a.status} />
       </div>
 
+      {arrived && !a.outcome && a.visit_stage !== "completed" && (
+        <p className="rounded-xl bg-brand-50 p-3 text-sm text-brand-800">
+          You are checked in, so the clinic is looking after this visit now. If
+          you checked in by mistake, please tell the reception desk.
+        </p>
+      )}
       {a.status === "cancelled" && a.cancelled_by_clinic && (
         <p className="rounded-xl bg-amber-50 p-3 text-sm text-amber-900">
           The clinic cancelled this appointment. Reason: {a.cancel_reason}. You

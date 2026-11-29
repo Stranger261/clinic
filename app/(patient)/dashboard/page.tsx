@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Card, EmptyState, StatusBadge } from "@/components/ui";
 import { getProfile } from "@/lib/auth";
-import { formatDay, formatTime, nowIso, reasonLabel } from "@/lib/clinic";
+import { formatTime, nowIso, reasonLabel } from "@/lib/clinic";
 import { createClient } from "@/lib/supabase/server";
 import {
   Appointment,
@@ -11,7 +11,20 @@ import {
   ProfileRow,
   quickActions,
 } from "@/constants";
-import { CalendarPlus } from "lucide-react";
+import {
+  ArrowRight,
+  CalendarCheck,
+  CalendarPlus,
+  CircleAlert,
+  Hash,
+  LucideIcon,
+  Mail,
+  Phone,
+  Pill,
+  Stethoscope,
+} from "lucide-react";
+import DateTile from "@/components/calendar/date-tile";
+import { IconTile } from "@/components/ui/icon-tile";
 
 export const metadata = { title: "Dashboard" };
 
@@ -58,30 +71,80 @@ export default async function DashboardPage() {
   const firstName =
     (profile?.full_name ?? me?.full_name ?? "").trim().split(" ")[0] || "there";
 
+  const chips = [
+    profile?.patient_no != null
+      ? { Icon: Hash, text: `Patient no. ${patientNumber(profile.patient_no)}` }
+      : null,
+    profile?.phone ? { Icon: Phone, text: profile.phone } : null,
+    email ? { Icon: Mail, text: email } : null,
+  ].filter((c): c is { Icon: LucideIcon; text: string } => c !== null);
+
   return (
     <div className="space-y-8">
-      <section className="rounded-3xl bg-linear-to-r from-brand-600 to-brand-800 p-6 text-white shadow-md sm:p-8">
-        <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">
-          Welcome back, {firstName}
-        </h1>
-        <p className="mt-1 text-brand-100">
-          Manage your health and upcoming appointments.
-        </p>
-        <ul className="mt-5 flex flex-wrap gap-2 text-sm">
-          {profile?.patient_no != null && (
-            <li className="rounded-full bg-white/15 px-3 py-1.5">
-              Patient no. {patientNumber(profile.patient_no)}
-            </li>
-          )}
-          {profile?.phone && (
-            <li className="rounded-full bg-white/15 px-3 py-1.5">
-              {profile.phone}
-            </li>
-          )}
-          {email && (
-            <li className="rounded-full bg-white/15 px-3 py-1.5">{email}</li>
-          )}
-        </ul>
+      <section className="relative overflow-hidden rounded-3xl bg-linear-to-br from-hero-from to-hero-to p-6 text-white shadow-soft sm:p-8">
+        <div
+          aria-hidden
+          className="pointer-events-none absolute -right-16 -top-20 h-64 w-64 rounded-full bg-white/10 blur-3xl"
+        />
+        <div className="relative grid gap-6 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:items-center">
+          <div>
+            <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">
+              Welcome back, {firstName}
+            </h1>
+            <p className="mt-1.5 text-white/80">
+              Manage your health and upcoming appointments.
+            </p>
+            {chips.length > 0 && (
+              <ul className="mt-5 flex flex-wrap gap-2 text-sm">
+                {chips.map(({ Icon, text }) => (
+                  <li
+                    key={text}
+                    className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1.5"
+                  >
+                    <Icon aria-hidden className="h-3.5 w-3.5" /> {text}
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+
+          <div className="rounded-2xl bg-white/10 p-4 ring-1 ring-white/20 backdrop-blur">
+            {next ? (
+              <div className="flex items-center gap-4">
+                <DateTile iso={next.slot_start} />
+                <div className="min-w-0">
+                  <p className="text-xs font-semibold uppercase tracking-wider text-white/70">
+                    Next appointment
+                  </p>
+                  <p className="mt-0.5 text-lg font-semibold">
+                    {formatTime(next.slot_start)}
+                  </p>
+                  <p className="truncate text-sm text-white/85">
+                    {next.doctor_name || "Doctor"}, {next.department_name}
+                  </p>
+                  <p className="truncate text-sm text-white/70">
+                    Reason: {reasonLabel(next.visit_reason)}
+                  </p>
+                </div>
+              </div>
+            ) : (
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <p className="text-xs font-semibold uppercase tracking-wider text-white/70">
+                    Next appointment
+                  </p>
+                  <p className="mt-0.5 font-semibold">Nothing booked yet</p>
+                </div>
+                <Link
+                  href="/book"
+                  className="inline-flex min-h-10 items-center gap-2 rounded-full bg-white px-4 text-sm font-semibold text-teal-900 transition hover:bg-teal-50"
+                >
+                  Book now <ArrowRight aria-hidden className="h-4 w-4" />
+                </Link>
+              </div>
+            )}
+          </div>
+        </div>
       </section>
 
       {complete !== true && (
@@ -89,7 +152,8 @@ export default async function DashboardPage() {
           role="status"
           className="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-amber-50 p-4 text-sm text-amber-900"
         >
-          <span>
+          <span className="flex items-center gap-2.5">
+            <CircleAlert aria-hidden className="h-4 w-4 shrink-0" />
             Your profile is not complete yet. We need your details before you
             can book.
           </span>
@@ -100,24 +164,35 @@ export default async function DashboardPage() {
       )}
 
       <section className="grid gap-4 sm:grid-cols-3">
-        <Card className="cursor-default">
-          <p className="text-sm text-muted">Upcoming appointments</p>
-          <p className="mt-2 text-3xl font-semibold">{upcoming.length}</p>
-          <p className="mt-1 text-sm text-muted">
-            {next
-              ? `Next: ${formatDay(next.slot_start)}, ${formatTime(next.slot_start)}`
-              : "Nothing booked yet"}
-          </p>
-        </Card>
-        <Card className="cursor-default">
-          <p className="text-sm text-muted">Past visits</p>
-          <p className="mt-2 text-3xl font-semibold">{pastVisits}</p>
-          <p className="mt-1 text-sm text-muted">Completed with a doctor</p>
-        </Card>
+        <Link href="/appointments" className="block">
+          <Card lift className="h-full">
+            <IconTile>
+              <CalendarCheck className="h-5 w-5" />
+            </IconTile>
+            <p className="mt-4 text-sm text-muted">Upcoming appointments</p>
+            <p className="mt-1 text-3xl font-semibold">{upcoming.length}</p>
+            <p className="mt-1 text-sm text-muted">
+              {next ? "Your next one is shown above" : "Nothing booked yet"}
+            </p>
+          </Card>
+        </Link>
+        <Link href="/history" className="block">
+          <Card lift className="h-full">
+            <IconTile tone="sky">
+              <Stethoscope className="h-5 w-5" />
+            </IconTile>
+            <p className="mt-4 text-sm text-muted">Past visits</p>
+            <p className="mt-1 text-3xl font-semibold">{pastVisits}</p>
+            <p className="mt-1 text-sm text-muted">Completed with a doctor</p>
+          </Card>
+        </Link>
         <Link href="/prescriptions" className="block">
           <Card lift className="h-full">
-            <p className="text-sm text-muted">Active prescriptions</p>
-            <p className="mt-2 text-3xl font-semibold">{activePrescriptions}</p>
+            <IconTile tone="amber">
+              <Pill className="h-5 w-5" />
+            </IconTile>
+            <p className="mt-4 text-sm text-muted">Active prescriptions</p>
+            <p className="mt-1 text-3xl font-semibold">{activePrescriptions}</p>
             <p className="mt-1 text-sm text-muted">
               {activePrescriptions > 0
                 ? "Follow your doctor's instructions"
@@ -127,18 +202,18 @@ export default async function DashboardPage() {
         </Link>
       </section>
 
-      <div className="grid gap-6 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
+      <div className="grid gap-8 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
         <section>
-          <div className="mb-3 flex items-end justify-between">
+          <div className="mb-4 flex items-end justify-between">
             <div>
               <h2 className="text-lg font-semibold">Upcoming appointments</h2>
               <p className="text-sm text-muted">Your scheduled visits</p>
             </div>
             <Link
               href="/appointments"
-              className="text-sm font-semibold text-brand-700 underline"
+              className="inline-flex items-center gap-1 text-sm font-semibold text-brand-700 hover:underline"
             >
-              View all
+              View all <ArrowRight aria-hidden className="h-4 w-4" />
             </Link>
           </div>
 
@@ -157,20 +232,21 @@ export default async function DashboardPage() {
               {upcoming.slice(0, 3).map((a) => (
                 <li
                   key={a.appointment_id}
-                  className={`flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-line bg-surface p-4 shadow-sm ${liftClass}`}
+                  className={`flex items-center gap-4 rounded-2xl border border-line bg-surface p-4 shadow-soft ${liftClass}`}
                 >
-                  <div>
+                  <DateTile iso={a.slot_start} />
+                  <div className="min-w-0 flex-1">
                     <p className="font-semibold">
-                      {formatDay(a.slot_start)}, {formatTime(a.slot_start)}
+                      {formatTime(a.slot_start)} to {formatTime(a.slot_end)}
                     </p>
-                    <p className="text-sm text-muted">
+                    <p className="truncate text-sm text-muted">
                       {a.doctor_name || "Doctor"}, {a.department_name}
                     </p>
-                    <p className="text-sm text-muted">
+                    <p className="truncate text-sm text-muted">
                       Reason: {reasonLabel(a.visit_reason)}
                     </p>
                   </div>
-                  <StatusBadge status={a.status} />
+                  <StatusBadge status={a.visit_stage ?? a.status} />
                 </li>
               ))}
             </ul>
@@ -178,18 +254,28 @@ export default async function DashboardPage() {
         </section>
 
         <section>
-          <div className="mb-3">
+          <div className="mb-4">
             <h2 className="text-lg font-semibold">Quick actions</h2>
             <p className="text-sm text-muted">Common tasks</p>
           </div>
           <ul className="grid gap-3">
-            {quickActions.map((q) => (
-              <li key={q.href}>
-                <Link href={q.href} className="block">
-                  <Card lift className="p-4">
-                    <p className="font-semibold">{q.title}</p>
-                    <p className="text-sm text-muted">{q.text}</p>
-                  </Card>
+            {quickActions.map(({ href, title, text, Icon }) => (
+              <li key={href}>
+                <Link
+                  href={href}
+                  className={`group flex items-center gap-4 rounded-2xl border border-line bg-surface p-4 shadow-soft ${liftClass}`}
+                >
+                  <IconTile>
+                    <Icon className="h-5 w-5" />
+                  </IconTile>
+                  <span className="min-w-0 flex-1">
+                    <span className="block font-semibold">{title}</span>
+                    <span className="block text-sm text-muted">{text}</span>
+                  </span>
+                  <ArrowRight
+                    aria-hidden
+                    className="h-4 w-4 shrink-0 text-muted transition group-hover:translate-x-0.5 group-hover:text-brand-700"
+                  />
                 </Link>
               </li>
             ))}
