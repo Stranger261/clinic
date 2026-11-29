@@ -6,6 +6,7 @@ import { motion } from "framer-motion";
 const navLinks = [
   { label: "How it works", href: "#how" },
   { label: "Features", href: "#features" },
+  { label: "Team", href: "#team" },
   { label: "Departments", href: "#departments" },
   { label: "FAQ", href: "#faq" },
 ];

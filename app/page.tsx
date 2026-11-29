@@ -18,6 +18,8 @@ import { demoEnabled } from "@/lib/demo";
 import { IconTile } from "@/components/ui/icon-tile";
 import { FAQ, FEATURES, liftClass, STEPS, TEAM } from "@/constants";
 import ProductPreview from "@/components/landing-page/product-preview";
+import NavbarLinks from "@/components/landing-page/navbar-link";
+import { twMerge } from "tailwind-merge";
 
 const DEPARTMENT_ICONS = [Stethoscope, Baby, HeartPulse, Users];
 
@@ -42,20 +44,7 @@ export default async function Home() {
           <Link href="/" aria-label={`${BRAND.name} home`}>
             <Logo />
           </Link>
-          <div className="hidden items-center gap-7 text-sm text-muted md:flex">
-            <a href="#how" className="transition hover:text-ink">
-              How it works
-            </a>
-            <a href="#team" className="transition hover:text-ink">
-              For your team
-            </a>
-            <a href="#departments" className="transition hover:text-ink">
-              Departments
-            </a>
-            <a href="#faq" className="transition hover:text-ink">
-              FAQ
-            </a>
-          </div>
+          <NavbarLinks />
           <div className="flex items-center gap-3">
             <ThemeToggle />
             <ButtonLink href={primaryHref}>
@@ -158,10 +147,13 @@ export default async function Home() {
           </div>
         </section>
 
-        <section className="mx-auto max-w-6xl px-5 py-16">
+        <section
+          className="mx-auto max-w-6xl px-5 scroll-mt-20 py-16"
+          id="features"
+        >
           <div className="grid gap-5 md:grid-cols-3">
             {FEATURES.map((f) => (
-              <Card key={f.title} lift>
+              <Card key={f.title} lift className="cursor-default">
                 <IconTile>
                   <f.Icon className="h-5 w-5" />
                 </IconTile>
@@ -188,7 +180,10 @@ export default async function Home() {
               {TEAM.map((t) => (
                 <div
                   key={t.role}
-                  className={`rounded-2xl border border-line bg-canvas p-5 ${liftClass}`}
+                  className={twMerge(
+                    `rounded-2xl border border-line bg-canvas p-5 ${liftClass}`,
+                    "cursor-default",
+                  )}
                 >
                   <IconTile>
                     <t.Icon className="h-5 w-5" />
@@ -219,7 +214,10 @@ export default async function Home() {
               return (
                 <div
                   key={s.title}
-                  className={`rounded-2xl border border-transparent bg-brand-50 p-5 ${liftClass}`}
+                  className={twMerge(
+                    `rounded-2xl border border-transparent bg-brand-50 p-5 ${liftClass}`,
+                    "cursor-default",
+                  )}
                 >
                   <Icon aria-hidden className="h-6 w-6 text-brand-700" />
                   <h3 className="mt-3 font-semibold text-brand-800">

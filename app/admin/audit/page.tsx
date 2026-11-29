@@ -24,6 +24,7 @@ const ACTIONS: Record<string, string> = {
   reception_moved: "Moved an appointment",
   reception_no_show: "Marked a no-show",
   doctor_day_cancelled: "Cancelled a doctor's whole day",
+  reception_undid_check_in: "Undid a check-in",
 };
 
 export default async function AuditLog() {

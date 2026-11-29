@@ -19,7 +19,6 @@ import { dayKey, formatDateOnly, formatTime, nowIso } from "@/lib/clinic";
 import { createClient } from "@/lib/supabase/server";
 import Link from "next/link";
 import { buttonClass, inputClass } from "@/constants";
-import { CalendarDays } from "lucide-react";
 
 export const metadata = { title: "Reception" };
 
