@@ -60,7 +60,7 @@ export default function AppShell({
                 size="sm"
                 pendingLabel="Signing out..."
               >
-                <LogOut aria-hidden className="h-4 w-4" />
+                <LogOut aria-hidden className="h-4 w-4 mr-1" />
                 <span className="hidden sm:inline">Sign out</span>
                 <span className="sr-only sm:hidden">Sign out</span>
               </SubmitButton>

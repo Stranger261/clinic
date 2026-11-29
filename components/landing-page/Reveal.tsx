@@ -4,9 +4,6 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 
 type Phase = "visible" | "hidden" | "shown";
 
-// Things rise into place as you scroll down to them (once). Wrap any block in <Reveal>. "delay" (in seconds) staggers a row of cards.
-// Safe by design: the page is fully visible when it first loads, with scripts off, and for people who prefer less motion.
-// Only blocks that are still below the screen once the page is running are hidden, then revealed as they come into view.
 export default function Reveal({
   children,
   delay = 0,

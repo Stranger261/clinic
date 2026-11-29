@@ -19,6 +19,7 @@ import { IconTile } from "@/components/ui/icon-tile";
 import { FAQ, FEATURES, liftClass, STEPS, TEAM } from "@/constants";
 import ProductPreview from "@/components/landing-page/product-preview";
 import NavbarLinks from "@/components/landing-page/navbar-link";
+import Reveal from "@/components/landing-page/reveal";
 import { twMerge } from "tailwind-merge";
 
 const DEPARTMENT_ICONS = [Stethoscope, Baby, HeartPulse, Users];
@@ -59,6 +60,7 @@ export default async function Home() {
       </header>
 
       <main>
+        {/* The first screen animates when the page loads. Everything below rises into place as you scroll to it (<Reveal>). */}
         <section className="bg-mesh">
           <div className="mx-auto grid max-w-6xl items-center gap-14 px-5 py-16 lg:grid-cols-[1.1fr_1fr] lg:py-24">
             <div>
@@ -125,22 +127,26 @@ export default async function Home() {
           className="scroll-mt-20 border-y border-line bg-surface"
         >
           <div className="mx-auto max-w-6xl px-5 py-16">
-            <h2 className="text-3xl font-semibold tracking-tight">
-              How it works
-            </h2>
+            <Reveal>
+              <h2 className="text-3xl font-semibold tracking-tight">
+                How it works
+              </h2>
+            </Reveal>
             <ol className="mt-10 grid gap-8 md:grid-cols-3">
               {STEPS.map((s, i) => (
                 <li key={s.title} className="relative">
-                  <div className="flex items-center gap-4">
-                    <IconTile className="h-12 w-12">
-                      <s.Icon className="h-6 w-6" />
-                    </IconTile>
-                    <span className="text-sm font-semibold text-muted">
-                      Step {i + 1}
-                    </span>
-                  </div>
-                  <h3 className="mt-4 text-lg font-semibold">{s.title}</h3>
-                  <p className="mt-1.5 text-muted">{s.text}</p>
+                  <Reveal delay={i * 0.12}>
+                    <div className="flex items-center gap-4">
+                      <IconTile className="h-12 w-12">
+                        <s.Icon className="h-6 w-6" />
+                      </IconTile>
+                      <span className="text-sm font-semibold text-muted">
+                        Step {i + 1}
+                      </span>
+                    </div>
+                    <h3 className="mt-4 text-lg font-semibold">{s.title}</h3>
+                    <p className="mt-1.5 text-muted">{s.text}</p>
+                  </Reveal>
                 </li>
               ))}
             </ol>
@@ -148,18 +154,20 @@ export default async function Home() {
         </section>
 
         <section
-          className="mx-auto max-w-6xl px-5 scroll-mt-20 py-16"
+          className="mx-auto max-w-6xl scroll-mt-20 px-5 py-16"
           id="features"
         >
           <div className="grid gap-5 md:grid-cols-3">
-            {FEATURES.map((f) => (
-              <Card key={f.title} lift className="cursor-default">
-                <IconTile>
-                  <f.Icon className="h-5 w-5" />
-                </IconTile>
-                <h3 className="mt-4 font-semibold">{f.title}</h3>
-                <p className="mt-2 text-muted">{f.text}</p>
-              </Card>
+            {FEATURES.map((f, i) => (
+              <Reveal key={f.title} delay={i * 0.12} className="h-full">
+                <Card lift className="h-full cursor-default">
+                  <IconTile>
+                    <f.Icon className="h-5 w-5" />
+                  </IconTile>
+                  <h3 className="mt-4 font-semibold">{f.title}</h3>
+                  <p className="mt-2 text-muted">{f.text}</p>
+                </Card>
+              </Reveal>
             ))}
           </div>
         </section>
@@ -169,35 +177,40 @@ export default async function Home() {
           className="scroll-mt-20 border-y border-line bg-surface"
         >
           <div className="mx-auto max-w-6xl px-5 py-16">
-            <h2 className="text-3xl font-semibold tracking-tight">
-              Built for the whole team
-            </h2>
-            <p className="mt-3 max-w-2xl text-muted">
-              The same system serves everyone who touches a visit, each with
-              their own screens and only the access their job needs.
-            </p>
+            <Reveal>
+              <h2 className="text-3xl font-semibold tracking-tight">
+                Built for the whole team
+              </h2>
+              <p className="mt-3 max-w-2xl text-muted">
+                The same system serves everyone who touches a visit, each with
+                their own screens and only the access their job needs.
+              </p>
+            </Reveal>
             <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
-              {TEAM.map((t) => (
-                <div
-                  key={t.role}
-                  className={twMerge(
-                    `rounded-2xl border border-line bg-canvas p-5 ${liftClass}`,
-                    "cursor-default",
-                  )}
-                >
-                  <IconTile>
-                    <t.Icon className="h-5 w-5" />
-                  </IconTile>
-                  <h3 className="mt-4 font-semibold">{t.role}</h3>
-                  <p className="mt-1 text-sm text-muted">{t.text}</p>
-                </div>
+              {TEAM.map((t, i) => (
+                <Reveal key={t.role} delay={i * 0.08} className="h-full">
+                  <div
+                    className={twMerge(
+                      `rounded-2xl border border-line bg-canvas p-5 ${liftClass}`,
+                      "h-full cursor-default",
+                    )}
+                  >
+                    <IconTile>
+                      <t.Icon className="h-5 w-5" />
+                    </IconTile>
+                    <h3 className="mt-4 font-semibold">{t.role}</h3>
+                    <p className="mt-1 text-sm text-muted">{t.text}</p>
+                  </div>
+                </Reveal>
               ))}
             </div>
-            <p className="mt-6 flex items-center gap-2 text-sm text-muted">
-              <Lock aria-hidden className="h-4 w-4" /> Staff sign in with
-              two-step verification, and every record opened or changed is
-              logged.
-            </p>
+            <Reveal delay={0.2}>
+              <p className="mt-6 flex items-center gap-2 text-sm text-muted">
+                <Lock aria-hidden className="h-4 w-4" /> Staff sign in with
+                two-step verification, and every record opened or changed is
+                logged.
+              </p>
+            </Reveal>
           </div>
         </section>
 
@@ -205,68 +218,75 @@ export default async function Home() {
           id="departments"
           className="mx-auto max-w-6xl scroll-mt-20 px-5 py-16"
         >
-          <h2 className="text-3xl font-semibold tracking-tight">
-            Our departments
-          </h2>
+          <Reveal>
+            <h2 className="text-3xl font-semibold tracking-tight">
+              Our departments
+            </h2>
+          </Reveal>
           <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {SERVICES.map((s, i) => {
               const Icon = DEPARTMENT_ICONS[i % DEPARTMENT_ICONS.length];
               return (
-                <div
-                  key={s.title}
-                  className={twMerge(
-                    `rounded-2xl border border-transparent bg-brand-50 p-5 ${liftClass}`,
-                    "cursor-default",
-                  )}
-                >
-                  <Icon aria-hidden className="h-6 w-6 text-brand-700" />
-                  <h3 className="mt-3 font-semibold text-brand-800">
-                    {s.title}
-                  </h3>
-                  <p className="mt-1 text-sm text-muted">{s.text}</p>
-                </div>
+                <Reveal key={s.title} delay={i * 0.1} className="h-full">
+                  <div
+                    className={twMerge(
+                      `rounded-2xl border border-transparent bg-brand-50 p-5 ${liftClass}`,
+                      "h-full cursor-default",
+                    )}
+                  >
+                    <Icon aria-hidden className="h-6 w-6 text-brand-700" />
+                    <h3 className="mt-3 font-semibold text-brand-800">
+                      {s.title}
+                    </h3>
+                    <p className="mt-1 text-sm text-muted">{s.text}</p>
+                  </div>
+                </Reveal>
               );
             })}
           </div>
         </section>
 
         <section id="faq" className="mx-auto max-w-3xl scroll-mt-20 px-5 pb-16">
-          <h2 className="text-3xl font-semibold tracking-tight">Questions</h2>
-          <div className="mt-8">
+          <Reveal>
+            <h2 className="text-3xl font-semibold tracking-tight">Questions</h2>
+          </Reveal>
+          <Reveal delay={0.1} className="mt-8">
             <Faq items={FAQ} />
-          </div>
+          </Reveal>
         </section>
 
         <section className="mx-auto max-w-6xl px-5 pb-20">
-          <div className="relative overflow-hidden rounded-3xl bg-linear-to-br from-hero-from to-hero-to px-8 py-14 text-center text-white shadow-soft">
-            <div
-              aria-hidden
-              className="pointer-events-none absolute -left-10 -top-10 h-48 w-48 rounded-full bg-white/10 blur-2xl"
-            />
-            <div
-              aria-hidden
-              className="pointer-events-none absolute -bottom-12 -right-8 h-56 w-56 rounded-full bg-white/10 blur-2xl"
-            />
-            <h2 className="relative text-3xl font-semibold tracking-tight">
-              Ready when you are
-            </h2>
-            <p className="relative mx-auto mt-3 max-w-md text-white/80">
-              Find a time that works for you in under a minute.
-            </p>
-            <div className="relative mt-7">
-              <Link
-                href={primaryHref}
-                className="inline-flex items-center justify-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-teal-900 transition hover:bg-teal-50"
-              >
-                {profile
-                  ? "Book an appointment"
-                  : demo
-                    ? "Try the demo"
-                    : "Sign in to book"}
-                <ArrowRight aria-hidden className="h-4 w-4" />
-              </Link>
+          <Reveal>
+            <div className="relative overflow-hidden rounded-3xl bg-linear-to-br from-hero-from to-hero-to px-8 py-14 text-center text-white shadow-soft">
+              <div
+                aria-hidden
+                className="pointer-events-none absolute -left-10 -top-10 h-48 w-48 rounded-full bg-white/10 blur-2xl"
+              />
+              <div
+                aria-hidden
+                className="pointer-events-none absolute -bottom-12 -right-8 h-56 w-56 rounded-full bg-white/10 blur-2xl"
+              />
+              <h2 className="relative text-3xl font-semibold tracking-tight">
+                Ready when you are
+              </h2>
+              <p className="relative mx-auto mt-3 max-w-md text-white/80">
+                Find a time that works for you in under a minute.
+              </p>
+              <div className="relative mt-7">
+                <Link
+                  href={primaryHref}
+                  className="inline-flex items-center justify-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-teal-900 transition hover:bg-teal-50"
+                >
+                  {profile
+                    ? "Book an appointment"
+                    : demo
+                      ? "Try the demo"
+                      : "Sign in to book"}
+                  <ArrowRight aria-hidden className="h-4 w-4" />
+                </Link>
+              </div>
             </div>
-          </div>
+          </Reveal>
         </section>
       </main>
 

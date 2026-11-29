@@ -72,14 +72,6 @@ export default async function BookPage({
     },
   );
 
-  console.log("PATIENT CALENDAR DEBUG:", {
-    doctorId: doctor.doctor_id,
-    month,
-    from: firstOfMonth(month),
-    days: daysInMonth(month),
-    slotData,
-    slotError,
-  });
   const slots = (slotData ?? []) as CalSlot[];
 
   // Which day to show first: the one in the URL, else the first day that still has an open time.
@@ -106,8 +98,6 @@ export default async function BookPage({
       ...(byDepartment.get(d.department_name) ?? []),
       d,
     ]);
-
-  console.log(stats);
 
   return (
     <>
