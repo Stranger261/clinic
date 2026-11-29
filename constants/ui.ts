@@ -31,9 +31,9 @@ export const liftClass =
   "transform-gpu transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] [@media(hover:hover)]:hover:-translate-y-2 [@media(hover:hover)]:hover:scale-[1.02] [@media(hover:hover)]:hover:border-brand-300 [@media(hover:hover)]:hover:shadow-xl [@media(hover:hover)]:hover:shadow-brand-600/10 motion-reduce:transition-none motion-reduce:hover:translate-y-0 motion-reduce:hover:scale-100 cursor-pointer";
 
 export const notices = {
-  error: { style: "bg-red-50 text-red-800", Icon: CircleAlert },
-  success: { style: "bg-brand-50 text-brand-800", Icon: CircleCheck },
-  info: { style: "bg-amber-50 text-amber-900", Icon: Info },
+  error: { style: "bg-red-50 text-red-800 ring-1 ring-red-300", Icon: CircleAlert },
+  success: { style: "bg-brand-50 text-brand-800 ring-1 ring-brand-200", Icon: CircleCheck },
+  info: { style: "bg-amber-50 text-amber-900 ring-1 ring-amber-200", Icon: Info },
 } as const;
 
 export const badges = {

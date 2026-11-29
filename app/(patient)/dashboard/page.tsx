@@ -86,7 +86,7 @@ export default async function DashboardPage() {
           aria-hidden
           className="pointer-events-none absolute -right-16 -top-20 h-64 w-64 rounded-full bg-white/10 blur-3xl"
         />
-        <div className="relative grid gap-6 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:items-center">
+        <div className="relative grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:items-center">
           <div>
             <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">
               Welcome back, {firstName}
@@ -163,7 +163,7 @@ export default async function DashboardPage() {
         </div>
       )}
 
-      <section className="grid gap-4 sm:grid-cols-3">
+      <section className="grid grid-cols-[minmax(0,1fr)] gap-4 sm:grid-cols-3">
         <Link href="/appointments" className="block">
           <Card lift className="h-full">
             <IconTile>
@@ -202,9 +202,9 @@ export default async function DashboardPage() {
         </Link>
       </section>
 
-      <div className="grid gap-8 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
-        <section>
-          <div className="mb-4 flex items-end justify-between">
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-8 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
+        <section className="min-w-0">
+          <div className="mb-4 flex flex-wrap items-end justify-between gap-2">
             <div>
               <h2 className="text-lg font-semibold">Upcoming appointments</h2>
               <p className="text-sm text-muted">Your scheduled visits</p>
@@ -232,7 +232,7 @@ export default async function DashboardPage() {
               {upcoming.slice(0, 3).map((a) => (
                 <li
                   key={a.appointment_id}
-                  className={`flex items-center gap-3 rounded-2xl border border-line bg-surface p-3.5 shadow-soft sm:gap-4 sm:p-4 ${liftClass}`}
+                  className={`flex min-w-0 items-center gap-3 rounded-2xl border border-line bg-surface p-3.5 shadow-soft sm:gap-4 sm:p-4 ${liftClass}`}
                 >
                   <DateTile iso={a.slot_start} />
                   <div className="min-w-0 flex-1">
@@ -253,12 +253,12 @@ export default async function DashboardPage() {
           )}
         </section>
 
-        <section>
+        <section className="min-w-0">
           <div className="mb-4">
             <h2 className="text-lg font-semibold">Quick actions</h2>
             <p className="text-sm text-muted">Common tasks</p>
           </div>
-          <ul className="grid gap-3">
+          <ul className="grid grid-cols-[minmax(0,1fr)] gap-3">
             {quickActions.map(({ href, title, text, Icon }) => (
               <li key={href}>
                 <Link
@@ -270,7 +270,7 @@ export default async function DashboardPage() {
                   </IconTile>
                   <span className="min-w-0 flex-1">
                     <span className="block font-semibold">{title}</span>
-                    <span className="block text-sm text-muted">{text}</span>
+                    <span className="block text-sm text-muted [overflow-wrap:anywhere]">{text}</span>
                   </span>
                   <ArrowRight
                     aria-hidden

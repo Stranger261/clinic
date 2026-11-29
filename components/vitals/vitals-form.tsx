@@ -18,11 +18,11 @@ function Field({
   children: React.ReactNode;
 }) {
   return (
-    <label className="block text-sm font-medium">
+    <label className="flex h-full flex-col text-sm font-medium">
       <span className="mb-1 block">
         {label} <span className="font-normal text-muted">({unit})</span>
       </span>
-      {children}
+      <span className="mt-auto block">{children}</span>
     </label>
   );
 }
