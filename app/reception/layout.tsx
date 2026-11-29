@@ -2,8 +2,8 @@ import AppShell from "@/components/app-shell";
 import { requireRole } from "@/lib/auth";
 
 const links = [
-  { href: "/reception", label: "Today" },
-  { href: "/reception/settings", label: "Settings" },
+  { href: "/reception", label: "Today", icon: "dashboard" },
+  { href: "/reception/settings", label: "Settings", icon: "settings" },
 ];
 
 export default async function ReceptionLayout({

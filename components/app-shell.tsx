@@ -1,9 +1,19 @@
+import { LogOut } from "lucide-react";
 import Link from "next/link";
 import DemoBar from "@/components/demo-bar";
 import Logo from "@/components/logo";
-import NavLinks from "@/components/nav-links";
+import NavLinks, { type NavLink } from "@/components/nav-links";
 import SubmitButton from "@/components/submit-button";
+import ThemeToggle from "@/components/theme-toggle";
 import { signOut } from "@/lib/actions/auth";
+
+const initials = (name: string) =>
+  name
+    .trim()
+    .split(/\s+/)
+    .slice(0, 2)
+    .map((w) => w.charAt(0).toUpperCase())
+    .join("");
 
 export default function AppShell({
   title,
@@ -13,7 +23,7 @@ export default function AppShell({
 }: {
   title: string;
   name: string;
-  links?: { href: string; label: string }[];
+  links?: NavLink[];
   children: React.ReactNode;
 }) {
   return (
@@ -25,17 +35,24 @@ export default function AppShell({
         Skip to main content
       </a>
       <DemoBar />
-      <header className="border-b border-line bg-surface">
-        <div className="mx-auto flex max-w-5xl items-center justify-between px-5 pt-3">
+      <header className="sticky top-0 z-40 border-b border-line bg-surface/85 backdrop-blur-md">
+        <div className="mx-auto flex max-w-5xl items-center justify-between gap-3 px-5 pt-3">
           <Link href="/" aria-label="Home">
             <Logo />
           </Link>
           <div className="flex items-center gap-3">
-            <span className="hidden text-right text-sm sm:block">
-              <span className="block font-medium leading-tight">
-                {name || "Signed in"}
+            <ThemeToggle />
+            <span className="hidden items-center gap-2.5 sm:flex">
+              <span
+                aria-hidden
+                className="grid h-9 w-9 place-items-center rounded-full bg-brand-100 text-sm font-semibold text-brand-800"
+              >
+                {initials(name) || "?"}
               </span>
-              <span className="block text-xs text-muted">{title}</span>
+              <span className="text-sm leading-tight">
+                <span className="block font-medium">{name || "Signed in"}</span>
+                <span className="block text-xs text-muted">{title}</span>
+              </span>
             </span>
             <form action={signOut}>
               <SubmitButton
@@ -43,7 +60,9 @@ export default function AppShell({
                 size="sm"
                 pendingLabel="Signing out..."
               >
-                Sign out
+                <LogOut aria-hidden className="h-4 w-4" />
+                <span className="hidden sm:inline">Sign out</span>
+                <span className="sr-only sm:hidden">Sign out</span>
               </SubmitButton>
             </form>
           </div>

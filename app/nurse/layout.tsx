@@ -2,8 +2,8 @@ import AppShell from "@/components/app-shell";
 import { requireRole } from "@/lib/auth";
 
 const links = [
-  { href: "/nurse", label: "Waiting for vitals" },
-  { href: "/nurse/settings", label: "Settings" },
+  { href: "/nurse", label: "Waiting for vitals", icon: "vitals" },
+  { href: "/nurse/settings", label: "Settings", icon: "settings" },
 ];
 
 export default async function NurseLayout({

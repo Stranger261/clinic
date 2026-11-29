@@ -2,7 +2,6 @@ import SubmitButton from "@/components/submit-button";
 import { signInAsDemo } from "@/lib/actions/demo";
 import { DEMO_ROLES, demoEnabled } from "@/lib/demo";
 
-// A thin bar shown only in demo mode, so visitors can hop between roles.
 export default function DemoBar() {
   if (!demoEnabled()) return null;
 
@@ -17,7 +16,7 @@ export default function DemoBar() {
             <SubmitButton
               raw
               spinner={false}
-              className="min-h-8 rounded-full border border-brand-300 bg-white px-3 py-0.5 text-xs font-semibold capitalize text-brand-800 transition hover:bg-brand-100"
+              className="min-h-8 rounded-full border border-brand-300 bg-surface px-3 py-0.5 text-xs font-semibold capitalize text-brand-800 transition hover:bg-brand-100"
             >
               {role}
             </SubmitButton>

@@ -2,11 +2,15 @@ import AppShell from "@/components/app-shell";
 import { requireRole } from "@/lib/auth";
 
 const links = [
-  { href: "/doctor", label: "Schedule" },
-  { href: "/doctor/queue", label: "Patients today" },
-  { href: "/doctor/patients", label: "My patients" },
-  { href: "/doctor/requests", label: "Reschedule requests" },
-  { href: "/doctor/settings", label: "Settings" },
+  { href: "/doctor", label: "Schedule", icon: "stethoscope" },
+  { href: "/doctor/queue", label: "Patients today", icon: "queue" },
+  { href: "/doctor/patients", label: "My patients", icon: "Users" },
+  {
+    href: "/doctor/requests",
+    label: "Reschedule requests",
+    icon: "reschedule",
+  },
+  { href: "/doctor/settings", label: "Settings", icon: "settings" },
 ];
 
 export default async function DoctorLayout({

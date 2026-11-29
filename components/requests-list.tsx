@@ -1,9 +1,10 @@
+import { CalendarClock } from "lucide-react";
 import SubmitButton from "@/components/submit-button";
 import { Card, EmptyState, Messages } from "@/components/ui";
-import { buttonClass, inputClass } from "@/constants/ui";
 import { approveReschedule, denyReschedule } from "@/lib/actions/reschedule";
 import { formatDay, formatTime } from "@/lib/clinic";
 import { createClient } from "@/lib/supabase/server";
+import { buttonClass, inputClass } from "@/constants";
 
 type Request = {
   request_id: number;
@@ -35,12 +36,14 @@ export default async function RequestsList({
       <Messages error={error} notice={notice} />
 
       {requests.length === 0 ? (
-        <EmptyState>No pending reschedule requests.</EmptyState>
+        <EmptyState icon={<CalendarClock className="h-6 w-6" />}>
+          No pending reschedule requests.
+        </EmptyState>
       ) : (
         <ul className="space-y-4">
           {requests.map((r) => (
             <li key={r.request_id}>
-              <Card>
+              <Card lift>
                 <p className="font-semibold">
                   {r.patient_name || "Patient"} with {r.doctor_name || "Doctor"}
                 </p>

@@ -1,22 +1,16 @@
+import { HeartPulse } from "lucide-react";
 import { BRAND } from "@/lib/brand";
 
-export default function Logo() {
+export default function Logo({ onDark = false }: { onDark?: boolean }) {
   return (
-    <span className="flex items-center gap-2 font-semibold">
+    <span
+      className={`flex items-center gap-2.5 font-semibold ${onDark ? "text-white" : ""}`}
+    >
       <span
         aria-hidden
-        className="grid h-8 w-8 place-items-center rounded-xl bg-brand-600 text-white"
+        className={`grid h-9 w-9 place-items-center rounded-xl text-white shadow-sm ${onDark ? "bg-white/15 ring-1 ring-white/25" : "bg-linear-to-br from-hero-from to-hero-to"}`}
       >
-        <svg
-          viewBox="0 0 24 24"
-          className="h-4 w-4"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="3"
-          strokeLinecap="round"
-        >
-          <path d="M12 5v14M5 12h14" />
-        </svg>
+        <HeartPulse className="h-5 w-5" strokeWidth={2.4} />
       </span>
       {BRAND.name}
     </span>

@@ -3,6 +3,7 @@ import { Card, EmptyState, Messages, PageHeader } from "@/components/ui";
 import { inputClass } from "@/constants";
 import { createDepartment, deleteDepartment } from "@/lib/actions/admin";
 import { createClient } from "@/lib/supabase/server";
+import { Building2 } from "lucide-react";
 
 export const metadata = { title: "Departments" };
 
@@ -46,7 +47,9 @@ export default async function DepartmentsPage({
 
       <div className="mt-6">
         {(departments ?? []).length === 0 ? (
-          <EmptyState>No departments yet. Add the first one above.</EmptyState>
+          <EmptyState icon={<Building2 className="h-6 w-6" />}>
+            No departments yet. Add the first one above.
+          </EmptyState>
         ) : (
           <ul className="divide-y divide-line overflow-hidden rounded-2xl border border-line bg-surface shadow-sm">
             {(departments ?? []).map((d) => (

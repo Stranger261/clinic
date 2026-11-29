@@ -3,6 +3,7 @@ import { Card, EmptyState, PageHeader } from "@/components/ui";
 import VitalsSummary from "@/components/vitals/vitals-summary";
 import { formatDay, formatTime, reasonLabel } from "@/lib/clinic";
 import { createClient } from "@/lib/supabase/server";
+import { FileText } from "lucide-react";
 
 export const metadata = { title: "Medical history" };
 
@@ -52,7 +53,7 @@ export default async function HistoryPage() {
       />
 
       {visits.length === 0 ? (
-        <EmptyState>
+        <EmptyState icon={<FileText className="h-6 w-6" />}>
           No completed visits yet. After a visit, your doctor&apos;s notes
           appear here.{" "}
           <Link href="/book" className="font-semibold text-brand-700 underline">

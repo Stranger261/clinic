@@ -5,3 +5,4 @@ export { Messages } from "./message";
 export { Notice } from "./notice";
 export { PageHeader } from "./page-header";
 export { StatusBadge } from "./status-badge";
+export { Skeleton } from "./skeleton";

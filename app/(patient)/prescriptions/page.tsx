@@ -1,6 +1,7 @@
 import { Card, EmptyState, PageHeader, StatusBadge } from "@/components/ui";
 import { formatDateOnly, formatDay } from "@/lib/clinic";
 import { createClient } from "@/lib/supabase/server";
+import { Pill } from "lucide-react";
 
 export const metadata = { title: "Prescriptions" };
 
@@ -82,7 +83,9 @@ export default async function PrescriptionsPage() {
 
       <h2 className="mb-3 font-semibold">Active ({active.length})</h2>
       {active.length === 0 ? (
-        <EmptyState>No active prescriptions.</EmptyState>
+        <EmptyState icon={<Pill className="h-6 w-6" />}>
+          No active prescriptions.
+        </EmptyState>
       ) : (
         <RxList items={active} />
       )}

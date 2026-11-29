@@ -3,6 +3,7 @@ import { EmptyState, Messages, PageHeader } from "@/components/ui";
 import { requireRole } from "@/lib/auth";
 import { formatDay } from "@/lib/clinic";
 import { createClient } from "@/lib/supabase/server";
+import { Users } from "lucide-react";
 
 export const metadata = { title: "My patients" };
 
@@ -34,7 +35,7 @@ export default async function MyPatients({
       />
       <Messages error={error} notice={notice} />
       {patients.length === 0 ? (
-        <EmptyState>
+        <EmptyState icon={<Users className="h-6 w-6" />}>
           No patients yet. They appear here once you have had a visit with them.
         </EmptyState>
       ) : (

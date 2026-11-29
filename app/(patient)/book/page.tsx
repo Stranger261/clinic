@@ -18,6 +18,7 @@ import { CLINIC_TIME_ZONE, dayKey, nowIso } from "@/lib/clinic";
 import { type CalSlot, dayStats } from "@/lib/slots-state";
 import { createClient } from "@/lib/supabase/server";
 import { buttonClass, inputClass } from "@/constants";
+import { Stethoscope } from "lucide-react";
 
 export const metadata = { title: "Book an appointment" };
 
@@ -55,7 +56,7 @@ export default async function BookPage({
     return (
       <>
         <PageHeader title="Book an appointment" />
-        <EmptyState>
+        <EmptyState icon={<Stethoscope className="h-6 w-6" />}>
           No doctors are available yet. Please check back soon.
         </EmptyState>
       </>

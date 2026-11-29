@@ -2,6 +2,7 @@ import { EmptyState, PageHeader } from "@/components/ui";
 import { requireRole } from "@/lib/auth";
 import { formatDay, formatTime } from "@/lib/clinic";
 import { createClient } from "@/lib/supabase/server";
+import { ScrollText } from "lucide-react";
 
 export const metadata = { title: "Audit log" };
 
@@ -19,6 +20,10 @@ const ACTIONS: Record<string, string> = {
   amended_notes: "Corrected visit notes",
   finished_prescription: "Stopped a prescription",
   added_correction: "Added a prescription after a visit",
+  reception_cancelled: "Cancelled an appointment",
+  reception_moved: "Moved an appointment",
+  reception_no_show: "Marked a no-show",
+  doctor_day_cancelled: "Cancelled a doctor's whole day",
 };
 
 export default async function AuditLog() {
@@ -34,10 +39,12 @@ export default async function AuditLog() {
         subtitle="Who opened or changed clinical records. The latest 200 entries. Nobody can edit or delete this log."
       />
       {entries.length === 0 ? (
-        <EmptyState>Nothing recorded yet.</EmptyState>
+        <EmptyState icon={<ScrollText className="h-6 w-6" />}>
+          Nothing recorded yet.
+        </EmptyState>
       ) : (
         <div className="overflow-x-auto rounded-2xl border border-line bg-surface shadow-sm">
-          <table className="w-full min-w-160 text-left text-sm">
+          <table className="w-full min-w-[640px] text-left text-sm">
             <thead className="border-b border-line text-xs uppercase tracking-wide text-muted">
               <tr>
                 <th className="px-4 py-3 font-medium">When</th>

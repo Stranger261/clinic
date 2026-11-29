@@ -12,6 +12,7 @@ import {
 } from "@/lib/clinic";
 import { createClient } from "@/lib/supabase/server";
 import { buttonClass, liftClass } from "@/constants";
+import { CalendarPlus } from "lucide-react";
 
 export const metadata = { title: "My appointments" };
 
@@ -35,6 +36,12 @@ type Appointment = {
   visit_reason: string | null;
   visit_note: string | null;
   outcome: "completed" | "no_show" | null;
+  visit_stage: "checked_in" | "ready" | "in_consultation" | "completed" | null;
+  cancelled_by_clinic: boolean;
+  cancel_reason: string | null;
+  moved_at: string | null;
+  moved_reason: string | null;
+  moved_from_start: string | null;
 };
 
 function Row({ a, now }: { a: Appointment; now: number }) {
@@ -69,6 +76,19 @@ function Row({ a, now }: { a: Appointment; now: number }) {
         </div>
         <StatusBadge status={a.outcome ?? a.status} />
       </div>
+
+      {a.status === "cancelled" && a.cancelled_by_clinic && (
+        <p className="rounded-xl bg-amber-50 p-3 text-sm text-amber-900">
+          The clinic cancelled this appointment. Reason: {a.cancel_reason}. You
+          can book another time from the Book tab.
+        </p>
+      )}
+      {upcoming && a.moved_at && a.moved_from_start && (
+        <p className="rounded-xl bg-brand-50 p-3 text-sm text-brand-800">
+          The clinic moved this appointment from {formatDay(a.moved_from_start)}
+          , {formatTime(a.moved_from_start)}. Reason: {a.moved_reason}
+        </p>
+      )}
 
       {!pending && canCancel && (
         <details className="text-sm">
@@ -151,8 +171,13 @@ export default async function AppointmentsPage({
 
   const now = new Date(nowIso()).getTime();
   const upcoming = all
+    // a visit that has started stays in this list even if it runs past its time, until the doctor completes it
     .filter(
-      (a) => a.status === "confirmed" && new Date(a.slot_end).getTime() >= now,
+      (a) =>
+        a.status === "confirmed" &&
+        !a.outcome &&
+        (new Date(a.slot_end).getTime() >= now ||
+          (a.visit_stage !== null && a.visit_stage !== "completed")),
     )
     .sort((a, b) => a.slot_start.localeCompare(b.slot_start));
   const history = all.filter((a) => !upcoming.includes(a));
@@ -167,7 +192,7 @@ export default async function AppointmentsPage({
 
       <h2 className="mb-3 font-semibold">Upcoming</h2>
       {upcoming.length === 0 ? (
-        <EmptyState>
+        <EmptyState icon={<CalendarPlus className="h-6 w-6" />}>
           Nothing booked yet.{" "}
           <Link href="/book" className="font-semibold text-brand-700 underline">
             Find a slot

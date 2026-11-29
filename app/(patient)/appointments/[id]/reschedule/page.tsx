@@ -6,6 +6,7 @@ import { requestReschedule } from "@/lib/actions/reschedule";
 import { formatDay, formatTime } from "@/lib/clinic";
 import { createClient } from "@/lib/supabase/server";
 import { inputClass } from "@/constants";
+import { CalendarX2 } from "lucide-react";
 
 export const metadata = { title: "Request a reschedule" };
 
@@ -44,7 +45,7 @@ export default async function ReschedulePage({
       <Messages error={error} />
 
       {options.length === 0 ? (
-        <EmptyState>
+        <EmptyState icon={<CalendarX2 className="h-6 w-6" />}>
           There are no other open slots with this doctor right now, or this
           appointment cannot be rescheduled.
         </EmptyState>

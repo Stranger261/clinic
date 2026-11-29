@@ -12,6 +12,7 @@ import {
 } from "@/lib/clinic";
 import { createClient } from "@/lib/supabase/server";
 import { inputClass } from "@/constants";
+import { CalendarX2 } from "lucide-react";
 
 export const metadata = { title: "Confirm your appointment" };
 
@@ -70,7 +71,7 @@ export default async function ConfirmPage({
     return (
       <>
         <PageHeader title="Slot not available" />
-        <EmptyState>
+        <EmptyState icon={<CalendarX2 className="h-6 w-6" />}>
           That slot was just taken or is no longer open.{" "}
           <Link href={back} className="font-semibold text-brand-700 underline">
             Back to the calendar

@@ -1,14 +1,25 @@
+import {
+  ArrowRight,
+  Baby,
+  CircleCheck,
+  HeartPulse,
+  Lock,
+  Stethoscope,
+  Users,
+} from "lucide-react";
 import Link from "next/link";
 import Faq from "@/components/landing-page/faq";
 import Logo from "@/components/logo";
-import SafeImage from "@/components/safe-image";
+import ThemeToggle from "@/components/theme-toggle";
 import { ButtonLink, Card } from "@/components/ui";
 import { getProfile } from "@/lib/auth";
 import { BRAND, SERVICES } from "@/lib/brand";
 import { demoEnabled } from "@/lib/demo";
-import { FAQ, FEATURES, liftClass, navItemClass, STEPS } from "@/constants";
-import NavbarLinks from "@/components/landing-page/NavbarLink";
-import Reveal from "@/components/landing-page/Reveal";
+import { IconTile } from "@/components/ui/icon-tile";
+import { FAQ, FEATURES, liftClass, STEPS, TEAM } from "@/constants";
+import ProductPreview from "@/components/landing-page/product-preview";
+
+const DEPARTMENT_ICONS = [Stethoscope, Baby, HeartPulse, Users];
 
 const HOMES: Record<string, string> = {
   admin: "/admin",
@@ -26,20 +37,27 @@ export default async function Home() {
 
   return (
     <>
-      <header className="sticky top-3 z-40 px-4">
-        <nav className="mx-auto flex h-16 max-w-300 items-center justify-between rounded-full border border-slate-200/80 bg-white/95 px-6 shadow-[0_3px_14px_rgba(15,23,42,0.06)] backdrop-blur-xl">
-          {/* Logo */}
+      <header className="sticky top-0 z-40 border-b border-line bg-canvas/80 backdrop-blur-md">
+        <nav className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-5">
           <Link href="/" aria-label={`${BRAND.name} home`}>
             <Logo />
           </Link>
-
-          {/* Navigation */}
-          <NavbarLinks />
-
-          {/* CTA */}
+          <div className="hidden items-center gap-7 text-sm text-muted md:flex">
+            <a href="#how" className="transition hover:text-ink">
+              How it works
+            </a>
+            <a href="#team" className="transition hover:text-ink">
+              For your team
+            </a>
+            <a href="#departments" className="transition hover:text-ink">
+              Departments
+            </a>
+            <a href="#faq" className="transition hover:text-ink">
+              FAQ
+            </a>
+          </div>
           <div className="flex items-center gap-3">
-            {/* Theme toggle */}
-
+            <ThemeToggle />
             <ButtonLink href={primaryHref}>
               {profile
                 ? "Go to your account"
@@ -52,44 +70,64 @@ export default async function Home() {
       </header>
 
       <main>
-        <section className="mx-auto grid max-w-6xl items-center gap-12 px-5 py-16 lg:grid-cols-2 lg:py-24">
-          <div>
-            <p className="text-sm font-semibold text-brand-700">
-              {BRAND.tagline}
-            </p>
-            <h1 className="mt-3 text-4xl font-semibold leading-tight tracking-tight sm:text-5xl lg:text-6xl">
-              Book your clinic visit in a few clicks.
-            </h1>
-            <p className="mt-5 max-w-lg text-lg text-muted">
-              Find an open time, tell your doctor why you are coming, and manage
-              everything online.
-            </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <ButtonLink href={primaryHref}>
-                {profile
-                  ? "Book an appointment"
-                  : demo
-                    ? "Try the demo"
-                    : "Book an appointment"}
-              </ButtonLink>
-              <ButtonLink href="#how" variant="secondary">
-                See how it works
-              </ButtonLink>
+        <section className="bg-mesh">
+          <div className="mx-auto grid max-w-6xl items-center gap-14 px-5 py-16 lg:grid-cols-[1.1fr_1fr] lg:py-24">
+            <div>
+              <p className="fade-up inline-flex items-center gap-2 rounded-full border border-line bg-surface/70 px-3.5 py-1.5 text-sm font-medium text-brand-700 backdrop-blur">
+                <HeartPulse className="h-4 w-4" /> {BRAND.tagline}
+              </p>
+              <h1
+                className="fade-up mt-5 text-4xl font-semibold leading-[1.1] tracking-tight sm:text-5xl lg:text-6xl"
+                style={{ ["--delay" as string]: "0.08s" }}
+              >
+                Book your clinic visit{" "}
+                <span className="bg-linear-to-r from-brand-600 to-brand-500 bg-clip-text text-transparent">
+                  in a few clicks.
+                </span>
+              </h1>
+              <p
+                className="fade-up mt-5 max-w-lg text-lg text-muted"
+                style={{ ["--delay" as string]: "0.16s" }}
+              >
+                Find an open time, tell your doctor why you are coming, and
+                manage everything online.
+              </p>
+              <div
+                className="fade-up mt-8 flex flex-wrap gap-3"
+                style={{ ["--delay" as string]: "0.24s" }}
+              >
+                <ButtonLink href={primaryHref}>
+                  {profile
+                    ? "Book an appointment"
+                    : demo
+                      ? "Try the demo"
+                      : "Book an appointment"}
+                  <ArrowRight aria-hidden className="h-4 w-4" />
+                </ButtonLink>
+                <ButtonLink href="#how" variant="secondary">
+                  See how it works
+                </ButtonLink>
+              </div>
+              <ul
+                className="fade-up mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm text-muted"
+                style={{ ["--delay" as string]: "0.32s" }}
+              >
+                {[
+                  "Free cancellation up to 24 hours before",
+                  "Times update live",
+                  "Your records stay private",
+                ].map((t) => (
+                  <li key={t} className="flex items-center gap-2">
+                    <CircleCheck
+                      aria-hidden
+                      className="h-4 w-4 text-brand-600"
+                    />{" "}
+                    {t}
+                  </li>
+                ))}
+              </ul>
             </div>
-          </div>
-
-          <div className="relative">
-            <div className="relative aspect-4/3 overflow-hidden rounded-3xl bg-linear-to-br from-brand-100 via-brand-200 to-brand-300 shadow-lg">
-              <SafeImage
-                src="/images/hero.jpg"
-                alt="A calm, welcoming clinic reception"
-                priority
-              />
-            </div>
-            <div className="absolute -bottom-5 left-5 rounded-2xl border border-line bg-surface px-4 py-3 text-sm shadow-md">
-              <p className="font-semibold">Free cancellation</p>
-              <p className="text-muted">Up to 24 hours before your visit</p>
-            </div>
+            <ProductPreview />
           </div>
         </section>
 
@@ -98,93 +136,136 @@ export default async function Home() {
           className="scroll-mt-20 border-y border-line bg-surface"
         >
           <div className="mx-auto max-w-6xl px-5 py-16">
-            <Reveal>
-              <h2 className="text-3xl font-semibold tracking-tight">
-                How it works
-              </h2>
-            </Reveal>
-            <ol className="mt-8 grid gap-6 md:grid-cols-3">
+            <h2 className="text-3xl font-semibold tracking-tight">
+              How it works
+            </h2>
+            <ol className="mt-10 grid gap-8 md:grid-cols-3">
               {STEPS.map((s, i) => (
-                <Reveal key={s.title} delay={i * 0.12}>
-                  <li className="flex gap-4">
-                    <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-brand-100 font-semibold text-brand-700">
-                      {i + 1}
+                <li key={s.title} className="relative">
+                  <div className="flex items-center gap-4">
+                    <IconTile className="h-12 w-12">
+                      <s.Icon className="h-6 w-6" />
+                    </IconTile>
+                    <span className="text-sm font-semibold text-muted">
+                      Step {i + 1}
                     </span>
-                    <div>
-                      <h3 className="font-semibold">{s.title}</h3>
-                      <p className="mt-1 text-muted">{s.text}</p>
-                    </div>
-                  </li>
-                </Reveal>
+                  </div>
+                  <h3 className="mt-4 text-lg font-semibold">{s.title}</h3>
+                  <p className="mt-1.5 text-muted">{s.text}</p>
+                </li>
               ))}
             </ol>
           </div>
         </section>
 
-        <section id="features" className="mx-auto max-w-6xl px-5 py-16">
+        <section className="mx-auto max-w-6xl px-5 py-16">
           <div className="grid gap-5 md:grid-cols-3">
-            {FEATURES.map((f, i) => (
-              <Reveal key={f.title} delay={i * 0.12}>
-                <Card lift>
-                  <h3 className="font-semibold">{f.title}</h3>
-                  <p className="mt-2 text-muted">{f.text}</p>
-                </Card>
-              </Reveal>
+            {FEATURES.map((f) => (
+              <Card key={f.title} lift>
+                <IconTile>
+                  <f.Icon className="h-5 w-5" />
+                </IconTile>
+                <h3 className="mt-4 font-semibold">{f.title}</h3>
+                <p className="mt-2 text-muted">{f.text}</p>
+              </Card>
             ))}
           </div>
         </section>
 
         <section
-          id="departments"
+          id="team"
           className="scroll-mt-20 border-y border-line bg-surface"
         >
-          <Reveal>
-            <div className="mx-auto max-w-6xl px-5 py-16">
-              <h2 className="text-3xl font-semibold tracking-tight">
-                Our departments
-              </h2>
-              <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-                {SERVICES.map((s) => (
-                  <div
-                    key={s.title}
-                    className={`rounded-2xl border border-transparent bg-brand-50 p-5 ${liftClass}`}
-                  >
-                    <h3 className="font-semibold text-brand-800">{s.title}</h3>
-                    <p className="mt-1 text-sm text-muted">{s.text}</p>
-                  </div>
-                ))}
-              </div>
+          <div className="mx-auto max-w-6xl px-5 py-16">
+            <h2 className="text-3xl font-semibold tracking-tight">
+              Built for the whole team
+            </h2>
+            <p className="mt-3 max-w-2xl text-muted">
+              The same system serves everyone who touches a visit, each with
+              their own screens and only the access their job needs.
+            </p>
+            <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+              {TEAM.map((t) => (
+                <div
+                  key={t.role}
+                  className={`rounded-2xl border border-line bg-canvas p-5 ${liftClass}`}
+                >
+                  <IconTile>
+                    <t.Icon className="h-5 w-5" />
+                  </IconTile>
+                  <h3 className="mt-4 font-semibold">{t.role}</h3>
+                  <p className="mt-1 text-sm text-muted">{t.text}</p>
+                </div>
+              ))}
             </div>
-          </Reveal>
+            <p className="mt-6 flex items-center gap-2 text-sm text-muted">
+              <Lock aria-hidden className="h-4 w-4" /> Staff sign in with
+              two-step verification, and every record opened or changed is
+              logged.
+            </p>
+          </div>
         </section>
 
-        <section id="faq" className="mx-auto max-w-3xl scroll-mt-20 px-5 py-16">
-          <Reveal>
-            <h2 className="text-3xl font-semibold tracking-tight">Questions</h2>
-            <div className="mt-8">
-              <Faq items={FAQ} />
-            </div>
-          </Reveal>
+        <section
+          id="departments"
+          className="mx-auto max-w-6xl scroll-mt-20 px-5 py-16"
+        >
+          <h2 className="text-3xl font-semibold tracking-tight">
+            Our departments
+          </h2>
+          <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {SERVICES.map((s, i) => {
+              const Icon = DEPARTMENT_ICONS[i % DEPARTMENT_ICONS.length];
+              return (
+                <div
+                  key={s.title}
+                  className={`rounded-2xl border border-transparent bg-brand-50 p-5 ${liftClass}`}
+                >
+                  <Icon aria-hidden className="h-6 w-6 text-brand-700" />
+                  <h3 className="mt-3 font-semibold text-brand-800">
+                    {s.title}
+                  </h3>
+                  <p className="mt-1 text-sm text-muted">{s.text}</p>
+                </div>
+              );
+            })}
+          </div>
+        </section>
+
+        <section id="faq" className="mx-auto max-w-3xl scroll-mt-20 px-5 pb-16">
+          <h2 className="text-3xl font-semibold tracking-tight">Questions</h2>
+          <div className="mt-8">
+            <Faq items={FAQ} />
+          </div>
         </section>
 
         <section className="mx-auto max-w-6xl px-5 pb-20">
-          <div className="rounded-3xl bg-brand-600 px-8 py-12 text-center text-white">
-            <h2 className="text-3xl font-semibold tracking-tight">
+          <div className="relative overflow-hidden rounded-3xl bg-linear-to-br from-hero-from to-hero-to px-8 py-14 text-center text-white shadow-soft">
+            <div
+              aria-hidden
+              className="pointer-events-none absolute -left-10 -top-10 h-48 w-48 rounded-full bg-white/10 blur-2xl"
+            />
+            <div
+              aria-hidden
+              className="pointer-events-none absolute -bottom-12 -right-8 h-56 w-56 rounded-full bg-white/10 blur-2xl"
+            />
+            <h2 className="relative text-3xl font-semibold tracking-tight">
               Ready when you are
             </h2>
-            <p className="mx-auto mt-3 max-w-md text-brand-100">
+            <p className="relative mx-auto mt-3 max-w-md text-white/80">
               Find a time that works for you in under a minute.
             </p>
-            <div className="mt-6">
+            <div className="relative mt-7">
               <Link
                 href={primaryHref}
-                className="inline-flex items-center justify-center rounded-full bg-white px-6 py-3 text-sm font-semibold text-brand-700 transition hover:bg-brand-50"
+                className="inline-flex items-center justify-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-teal-900 transition hover:bg-teal-50"
               >
                 {profile
                   ? "Book an appointment"
                   : demo
                     ? "Try the demo"
                     : "Sign in to book"}
+                <ArrowRight aria-hidden className="h-4 w-4" />
               </Link>
             </div>
           </div>
@@ -200,9 +281,12 @@ export default async function Home() {
               please do not enter real personal or medical information.
             </p>
           </div>
-          <p>
-            {BRAND.email} · {BRAND.phone}
-          </p>
+          <div className="flex flex-col gap-3 md:items-end">
+            <ThemeToggle />
+            <p>
+              {BRAND.email} · {BRAND.phone}
+            </p>
+          </div>
         </div>
       </footer>
     </>

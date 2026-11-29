@@ -4,6 +4,7 @@ import VitalsForm from "@/components/vitals/vitals-form";
 import { Sex, SEX_OPTIONS } from "@/constants";
 import { formatTime, reasonLabel } from "@/lib/clinic";
 import { createClient } from "@/lib/supabase/server";
+import { HeartPulse } from "lucide-react";
 
 export const metadata = { title: "Waiting for vitals" };
 
@@ -37,7 +38,9 @@ export default async function NursePage() {
       />
 
       {queue.length === 0 ? (
-        <EmptyState>No one is waiting right now.</EmptyState>
+        <EmptyState icon={<HeartPulse className="h-6 w-6" />}>
+          No one is waiting right now.
+        </EmptyState>
       ) : (
         <ul className="space-y-4">
           {queue.map((r) => {

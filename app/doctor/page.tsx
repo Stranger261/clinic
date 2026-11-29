@@ -6,6 +6,7 @@ import { dayKey, nowIso } from "@/lib/clinic";
 import { getProfile } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 import { DoctorSlot } from "@/constants/calendar";
+import { UserRound } from "lucide-react";
 
 export const metadata = { title: "My schedule" };
 
@@ -30,7 +31,7 @@ export default async function DoctorHome({
     return (
       <>
         <PageHeader title="My schedule" />
-        <EmptyState>
+        <EmptyState icon={<UserRound className="h-6 w-6" />}>
           Your doctor profile is not set up yet. Ask an admin to add you as a
           doctor.
         </EmptyState>

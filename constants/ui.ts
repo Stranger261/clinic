@@ -1,3 +1,5 @@
+import { CircleAlert, CircleCheck, Info } from "lucide-react";
+
 export type Variant = "primary" | "secondary" | "ghost" | "danger";
 export type Size = "md" | "sm" | "xs";
 
@@ -9,8 +11,10 @@ const sizes: Record<Size, string> = {
   xs: "min-h-8 px-2.5 text-xs",
 };
 const variants: Record<Variant, string> = {
-  primary: "bg-brand-600 text-white hover:bg-brand-700",
-  secondary: "border border-line bg-surface text-ink hover:bg-brand-50",
+  primary:
+    "bg-brand-600 text-white shadow-sm shadow-brand-600/25 hover:brightness-110 active:brightness-95",
+  secondary:
+    "border border-line bg-surface text-ink hover:border-brand-200 hover:bg-brand-50",
   ghost: "text-brand-700 hover:bg-brand-50",
   danger: "border border-red-200 bg-surface text-red-700 hover:bg-red-50",
 };
@@ -21,15 +25,13 @@ export const buttonClass = (variant: Variant = "primary", size: Size = "md") =>
 export const inputClass =
   "min-h-11 rounded-xl border border-line bg-surface px-3.5 py-2.5 text-base text-ink focus-visible:border-brand-500 sm:text-sm";
 
-// Hover lift for card-like items: they rise a little and gain a soft shadow under the pointer.
-// Tailwind only applies hover styles on devices that really have hover, so phones are unaffected.
 export const liftClass =
   "transform-gpu transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-2 hover:scale-[1.02] hover:border-brand-300 hover:shadow-xl hover:shadow-brand-600/10 motion-reduce:transition-none motion-reduce:hover:translate-y-0 motion-reduce:hover:scale-100 cursor-pointer";
 
 export const notices = {
-  error: "bg-red-50 text-red-800",
-  success: "bg-brand-50 text-brand-800",
-  info: "bg-amber-50 text-amber-900",
+  error: { style: "bg-red-50 text-red-800", Icon: CircleAlert },
+  success: { style: "bg-brand-50 text-brand-800", Icon: CircleCheck },
+  info: { style: "bg-amber-50 text-amber-900", Icon: Info },
 } as const;
 
 export const badges = {

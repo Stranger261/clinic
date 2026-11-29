@@ -1,6 +1,10 @@
 @import "tailwindcss";
 
-/* Design tokens: calm, clinical teal on soft white. Colors checked for readable contrast. */
+/* Dark mode is switched by a "dark" class on <html> (next-themes sets it from the visitor's choice or their device). */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Design tokens: calm, clinical teal. Every screen uses these names, so dark mode below only has to re-colour them.
+   Text and background pairs were checked for readable contrast (WCAG AA) in both modes. */
 @theme {
   --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
 
@@ -19,15 +23,155 @@
   --color-surface: #ffffff;
   --color-canvas: #f6faf9;
   --color-line: #dbe7e5;
+
+  /* For big coloured panels (white text on top), which stay dark teal in both modes */
+  --color-hero-from: #1b7d76;
+  --color-hero-to: #184f4e;
+}
+
+/* The soft card shadow is a plain variable (not a theme token), so dark mode can swap it. */
+:root {
+  --shadow-soft:
+    0 1px 2px rgb(15 42 46 / 0.05), 0 10px 28px -14px rgb(15 42 46 / 0.18);
+}
+@utility shadow-soft {
+  box-shadow: var(--shadow-soft);
+}
+
+/* Dark mode: the same names with dark values. The light-to-dark scales are flipped, so a pale tint ("brand-50")
+   becomes a deep one and tinted text ("brand-700") becomes light. Screens need no changes. */
+.dark {
+  color-scheme: dark;
+
+  --color-brand-50: #0e2a29;
+  --color-brand-100: #123533;
+  --color-brand-200: #174744;
+  --color-brand-300: #1f6560;
+  --color-brand-400: #2c8f87;
+  --color-brand-500: #38b0a4;
+  --color-brand-700: #7fdccf;
+  --color-brand-800: #b3ece4;
+
+  --color-ink: #e8f3f1;
+  --color-muted: #9db3b5;
+  --color-surface: #0f1e20;
+  --color-canvas: #0a1517;
+  --color-line: #223a3d;
+
+  --color-hero-from: #17706a;
+  --color-hero-to: #0d3b3b;
+
+  --color-green-50: #0f2a1c;
+  --color-green-100: #123a25;
+  --color-green-200: #1d5a39;
+  --color-green-300: #2a7d4f;
+  --color-green-900: #b9f0cf;
+
+  --color-amber-50: #2b2210;
+  --color-amber-100: #3a2d11;
+  --color-amber-200: #5c4515;
+  --color-amber-300: #8a6a1d;
+  --color-amber-800: #f0c96b;
+  --color-amber-900: #f7dc9a;
+
+  --color-red-50: #2c1417;
+  --color-red-100: #3d1a1e;
+  --color-red-200: #62282d;
+  --color-red-300: #8e3a41;
+  --color-red-700: #ff9ea3;
+  --color-red-800: #ffb4b8;
+  --color-red-900: #ffc9cc;
+
+  --color-sky-100: #11283a;
+  --color-sky-800: #93d3f5;
+
+  --color-slate-50: #13272a;
+  --color-slate-100: #162b2e;
+  --color-slate-200: #1e373a;
+  --color-slate-300: #3c5457;
+  --color-slate-400: #6f8a8d;
+  --color-slate-500: #8da5a8;
+  --color-slate-600: #a9bcbf;
+  --color-slate-700: #c3d3d5;
+
+  --shadow-soft:
+    0 1px 2px rgb(0 0 0 / 0.4), 0 10px 28px -14px rgb(0 0 0 / 0.65);
 }
 
 html {
   scroll-behavior: smooth;
+  color-scheme: light;
+}
+html.dark {
+  color-scheme: dark;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--color-brand-500) 35%, transparent);
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-brand-600);
+  outline: 2px solid var(--color-brand-500);
   outline-offset: 3px;
+}
+
+/* A soft glow behind hero areas. It uses the brand tints, so it is airy in light mode and deep in dark mode. */
+.bg-mesh {
+  background-image:
+    radial-gradient(
+      48rem 26rem at 88% -8%,
+      color-mix(in srgb, var(--color-brand-300) 55%, transparent),
+      transparent 62%
+    ),
+    radial-gradient(
+      36rem 22rem at -6% 8%,
+      color-mix(in srgb, var(--color-brand-200) 55%, transparent),
+      transparent 62%
+    );
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.fade-up {
+  animation: fade-up 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: var(--delay, 0s);
+}
+
+/* While a page is loading (set by components/navigation-progress.tsx): the page dims a little, after a short delay so
+   fast navigations do not flash, and the pointer shows that something is happening. */
+main {
+  transition: opacity 0.15s ease-out;
+}
+html[data-navigating] main {
+  opacity: 0.55;
+  transition: opacity 0.25s ease-out 0.12s;
+}
+html[data-navigating],
+html[data-navigating] a,
+html[data-navigating] button {
+  cursor: progress;
+}
+@keyframes nav-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+a[data-nav-pill][aria-busy="true"]::after {
+  content: "";
+  width: 0.85em;
+  height: 0.85em;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 9999px;
+  animation: nav-spin 0.7s linear infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -40,9 +184,4 @@ html {
     transition: none !important;
     animation: none !important;
   }
-}
-
-html {
-  scroll-behavior: smooth;
-  scroll-padding-top: 5rem;
 }

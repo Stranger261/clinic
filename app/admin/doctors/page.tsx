@@ -4,6 +4,7 @@ import { Card, EmptyState, Messages, PageHeader } from "@/components/ui";
 import { inputClass } from "@/constants";
 import { assignStaff, removeDoctor, removeStaff } from "@/lib/actions/admin";
 import { createClient } from "@/lib/supabase/server";
+import { Stethoscope, Users } from "lucide-react";
 
 export const metadata = { title: "Doctors" };
 
@@ -87,7 +88,9 @@ export default async function DoctorsPage({
 
       <h2 className="mb-3 mt-8 font-semibold">Doctors</h2>
       {doctors.length === 0 ? (
-        <EmptyState>No doctors yet.</EmptyState>
+        <EmptyState icon={<Stethoscope className="h-6 w-6" />}>
+          No nurses or receptionists yet.
+        </EmptyState>
       ) : (
         <ul className="divide-y divide-line overflow-hidden rounded-2xl border border-line bg-surface shadow-sm">
           {doctors.map((d) => (
@@ -120,7 +123,9 @@ export default async function DoctorsPage({
 
       <h2 className="mb-3 mt-8 font-semibold">Nurses and receptionists</h2>
       {staff.length === 0 ? (
-        <EmptyState>No nurses or receptionists yet.</EmptyState>
+        <EmptyState icon={<Users className="h-6 w-6" />}>
+          No nurses or receptionists yet.
+        </EmptyState>
       ) : (
         <ul className="divide-y divide-line overflow-hidden rounded-2xl border border-line bg-surface shadow-sm">
           {staff.map((p) => (

@@ -11,6 +11,7 @@ import {
   ProfileRow,
   quickActions,
 } from "@/constants";
+import { CalendarPlus } from "lucide-react";
 
 export const metadata = { title: "Dashboard" };
 
@@ -142,7 +143,7 @@ export default async function DashboardPage() {
           </div>
 
           {upcoming.length === 0 ? (
-            <EmptyState>
+            <EmptyState icon={<CalendarPlus className="h-6 w-6" />}>
               No appointments found.{" "}
               <Link
                 href="/book"

@@ -26,6 +26,7 @@ import {
 import { createClient } from "@/lib/supabase/server";
 import { inputClass, Sex, SEX_OPTIONS } from "@/constants";
 import { PatientRecord } from "@/constants/record";
+import { FileText, Lock } from "lucide-react";
 
 export const metadata = { title: "Patient record" };
 
@@ -65,7 +66,7 @@ export default async function PatientRecordPage({
     return (
       <>
         <PageHeader title="Patient record" />
-        <EmptyState>
+        <EmptyState icon={<Lock className="h-6 w-6" />}>
           You can open a record only for a patient you have a visit with.{" "}
           <Link
             href="/doctor/patients"
@@ -118,7 +119,9 @@ export default async function PatientRecordPage({
       </p>
 
       {rec.visits.length === 0 ? (
-        <EmptyState>No completed visits yet.</EmptyState>
+        <EmptyState icon={<FileText className="h-6 w-6" />}>
+          No completed visits yet.
+        </EmptyState>
       ) : (
         <ul className="space-y-4">
           {rec.visits.map((v) => {

@@ -12,6 +12,7 @@ import {
 import { dayKey, formatTime, nowIso, reasonLabel } from "@/lib/clinic";
 import { createClient } from "@/lib/supabase/server";
 import { inputClass, Sex, SEX_OPTIONS } from "@/constants";
+import { Users } from "lucide-react";
 
 export const metadata = { title: "Patients today" };
 
@@ -71,7 +72,9 @@ export default async function DoctorQueuePage({
       <Messages error={error} notice={notice} />
 
       {queue.length === 0 ? (
-        <EmptyState>No patients have arrived yet.</EmptyState>
+        <EmptyState icon={<Users className="h-6 w-6" />}>
+          No patients have arrived yet.
+        </EmptyState>
       ) : (
         (["in_consultation", "ready", "checked_in"] as const).map((stage) => {
           const rows = queue.filter((r) => r.stage === stage);
